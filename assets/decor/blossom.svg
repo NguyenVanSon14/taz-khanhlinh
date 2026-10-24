@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-20 -20 40 40">
+  <!-- Bông hoa nhỏ 5 cánh dùng cho hiệu ứng hoa nổ -->
+  <defs>
+    <radialGradient id="g" cx="0" cy="0" r="18" gradientUnits="userSpaceOnUse">
+      <stop offset="0.2" stop-color="#E2A3AE"/>
+      <stop offset="1" stop-color="#FBEFF0"/>
+    </radialGradient>
+  </defs>
+  <g fill="url(#g)" stroke="#E3B7BE" stroke-width="0.8">
+    <ellipse cy="-9" rx="6.5" ry="9.5"/>
+    <ellipse cy="-9" rx="6.5" ry="9.5" transform="rotate(72)"/>
+    <ellipse cy="-9" rx="6.5" ry="9.5" transform="rotate(144)"/>
+    <ellipse cy="-9" rx="6.5" ry="9.5" transform="rotate(216)"/>
+    <ellipse cy="-9" rx="6.5" ry="9.5" transform="rotate(288)"/>
+  </g>
+  <circle r="3.6" fill="#F6E3B4" stroke="#D9B8AE" stroke-width="0.8"/>
+</svg>

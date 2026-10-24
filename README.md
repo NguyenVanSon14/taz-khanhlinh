@@ -1,0 +1,166 @@
+# Thiệp mời Lễ Tốt Nghiệp – 03/11/2026
+
+Thiệp tông hồng phấn cổ điển, gồm khung oval ngọc trai, nơ hồng, hoa ly và thiên nga vẽ kiểu màu nước. Mở thiệp bằng cách **tháo nơ**:
+
+1. Khách chạm vào chiếc nơ: nơ bung ra, dải ruy băng tách đôi, nhạc bắt đầu phát.
+2. Hoa ly, hoa nhỏ, cánh hoa và ngọc trai nổ tung từ nút thắt.
+3. **Thẻ tên khách** bật ra và dừng khoảng 2 giây. Khách chạm vào thẻ thì vào thiệp ngay.
+
+Máy bật "giảm chuyển động" thì thiệp mở ngay, không có hoa nổ.
+
+Viết bằng HTML/CSS/JS thuần, không cần build.
+
+- Nội dung lấy từ `invitation.json`.
+- Lời chúc lưu ở Firebase Realtime Database (qua REST).
+- Trang quản trị là `admin.html`.
+
+## Thứ tự các phần
+
+1. Mở thiệp (tháo nơ → hoa nổ → thẻ tên)
+2. Hero: ảnh trong khung ngọc trai
+3. Lời mời (tên khách)
+4. Đôi lời gửi bạn: lá thư "Gửi [tên khách]," ký tên người tốt nghiệp
+5. Ngày chung vui: lịch tháng và đếm ngược
+6. Địa điểm (tự ẩn khi chưa có)
+7. Album
+8. Sổ lưu bút
+9. Lời cảm ơn
+
+## Sửa nội dung → chỉ sửa `invitation.json`
+
+| Trường | Ý nghĩa | Để trống thì |
+|---|---|---|
+| `graduateName` | Họ tên người tốt nghiệp | Hiện "Tân cử nhân" |
+| `degree`, `major`, `university` | Học vị, ngành, trường | Ẩn dòng này |
+| `date` | Ngày lễ, dạng `YYYY-MM-DD` | Ẩn phần Ngày chung vui |
+| `time` | Giờ lễ `HH:MM` (giờ Việt Nam) | Đếm ngược chỉ theo ngày, không hiện giờ |
+| `venue`, `address`, `mapUrl` | Nơi tổ chức, địa chỉ, link Google Maps (`https://…`) | Ẩn phần Địa điểm |
+| `message` | Nội dung lá thư "Đôi lời gửi bạn". Dùng `\n\n` để tách đoạn. | Ẩn cả phần thư |
+| `siteUrl` | Link chính thức của thiệp (trang admin dùng làm gốc khi tạo link) | – |
+| `coverImage`, `invitationImage`, `closingImage` | Ảnh hero, ảnh lời mời, ảnh cuối | Giữ ảnh mặc định trong HTML |
+| `galleryImages` | Danh sách ảnh album (tối đa 12) | Ẩn album |
+| `audioUrl` | File nhạc trong `assets/audio/` | Ẩn nút nhạc |
+
+Ảnh và nhạc đặt vào `assets/images/` hoặc `assets/audio/`, rồi ghi đường dẫn vào `invitation.json`.
+
+**Đổi màu hoặc font:** chỉ sửa khối `:root` ở đầu `css/style.css`.
+
+**Khi đổi ngày lễ,** cập nhật thêm các thẻ `<title>` và `og:*` trong `index.html`, cùng ảnh `assets/images/og-share.jpg` (1200×630). Facebook và Zalo đọc trực tiếp HTML chứ không đọc `invitation.json`.
+
+## Link mời riêng cho từng khách
+
+- Dạng link: `…/khanhlinh?name=Th%E1%BA%A7y%20Minh`. Thiệp sẽ hiện "Kính gửi **Thầy Minh**".
+- Link cũ dạng `?guest=` vẫn chạy. Nếu link có cả hai tham số thì `name` được ưu tiên.
+- Link không có tên thì thiệp hiện "Quý khách".
+- Tên được làm sạch trước khi hiện: bỏ ký tự điều khiển, gộp khoảng trắng, tối đa 80 ký tự. Tên luôn hiện dưới dạng chữ thường, không chạy HTML hay script.
+- Cách tạo nhanh: mở `admin.html`, dán danh sách mỗi dòng một người, bấm **Tạo link**. Sau đó **Sao chép** từng link, hoặc **Sao chép tất cả**, hoặc **Tải CSV**.
+- Thiệp không có link nào trỏ tới trang admin. Trang admin gắn `noindex`. Hãy tự lưu địa chỉ `…/admin.html` để dùng.
+
+## Chạy thử trên máy
+
+Mở terminal tại thư mục này rồi chạy:
+
+```bash
+python -m http.server 8000
+```
+
+- Thiệp: <http://localhost:8000/index.html?name=Th%E1%BA%A7y%20%C3%B4ng%20n%E1%BB%99i>
+- Admin: <http://localhost:8000/admin.html>
+
+Server này không chạy rewrite `/khanhlinh`, nên khi chạy trên máy hãy dùng `index.html`. Trang admin mở từ localhost sẽ tự tạo link thử dạng `localhost:8000/index.html?name=…`. Link này chỉ mở được trên máy bạn, không gửi cho khách.
+
+## Firebase (lời chúc + admin)
+
+Làm theo **FIREBASE.md**. Chưa cấu hình thì thiệp vẫn chạy, chỉ phần lời chúc tạm khóa.
+
+## Deploy (GitHub → Cloudflare Pages)
+
+Link gửi khách: **`https://taz-khanhlinh.pages.dev/khanhlinh`**. Link này đã được dùng trong `og:url`, `og:image`, `canonical` (`index.html`) và `siteUrl` (`invitation.json`).
+
+- Code nằm ở repo GitHub riêng (Private): `NguyenVanSon14/taz-khanhlinh`.
+- Cloudflare **Pages** nối với repo, mỗi lần đẩy code lên nhánh `main` là tự deploy lại.
+- Dùng **Pages** chứ không dùng Workers, vì link Workers luôn kèm tên tài khoản (`….be-nguyenvanson.workers.dev`).
+
+Cấu hình sẵn trong thư mục:
+
+- `_redirects`: `/khanhlinh` mở `index.html`; `/khanhlinh/…` trỏ về đúng CSS/JS/ảnh.
+- `_headers`: gắn `noindex` cho trang admin, tắt cache `invitation.json` để sửa nội dung có hiệu lực ngay, và đặt cache cho ảnh share.
+- `.gitignore`: không đẩy file video `.mp4` gốc (68 MB). Cloudflare Pages không nhận file lớn hơn 25 MB; thiệp chỉ dùng `sugar.m4a`.
+
+### Lần đầu: nối Cloudflare Pages với GitHub (làm 1 lần)
+
+1. Vào <https://dash.cloudflare.com> → **Workers & Pages** → **Create** → chọn tab **Pages** → **Connect to Git**.
+2. Lần đầu dùng, Cloudflare sẽ xin quyền truy cập GitHub. Chọn **Only select repositories** → chọn `taz-khanhlinh` → **Install & Authorize**.
+3. Chọn repo `taz-khanhlinh` → **Begin setup**, rồi điền:
+   - *Project name*: **taz-khanhlinh**. Tên này quyết định link `taz-khanhlinh.pages.dev`.
+   - *Production branch*: `main`.
+   - *Framework preset*: **None**.
+   - *Build command*: **để trống**.
+   - *Build output directory*: **`/`**.
+4. Bấm **Save and Deploy**. Khoảng 1 phút là xong.
+5. Mở <https://taz-khanhlinh.pages.dev/khanhlinh> để kiểm tra.
+
+### Các lần sau (đã sửa nội dung, ảnh, nhạc)
+
+```powershell
+git add -A
+git commit -m "Cập nhật thiệp"
+git push
+```
+
+Cloudflare tự deploy lại sau khoảng 1 phút.
+
+### Sau khi deploy
+
+1. Mở <https://taz-khanhlinh.pages.dev/admin.html>, tạo link cho từng khách rồi gửi đi.
+2. Dán link thiệp vào <https://developers.facebook.com/tools/debug/> và bấm **Scrape Again** để Messenger hiện ảnh share mới.
+
+**Nếu tên `taz-khanhlinh` bị trùng** và Cloudflare đặt tên khác (ví dụ `taz-khanhlinh-abc.pages.dev`), phải sửa link ở cả 2 chỗ, `index.html` (các thẻ meta) và `invitation.json` (`siteUrl`), rồi đẩy lại.
+
+**Lưu ý:** Pages đưa lên mọi file có trong repo, nên README, FIREBASE.md và `database.rules.json` cũng xem được qua link. Các file này không chứa mật khẩu hay khóa bí mật, nên không ảnh hưởng an toàn.
+
+## Cấu trúc
+
+```
+index.html, admin.html, invitation.json, database.rules.json
+css/style.css        giao diện thiệp (biến màu/font ở đầu file)
+css/admin.css        giao diện trang admin
+js/main.js           khởi động thiệp
+js/invitation-data.js  đọc + làm sạch invitation.json
+js/guest-name.js     đọc ?name= / ?guest=, hiển thị tên khách
+js/opening.js        màn tháo nơ + thẻ tên + nhạc
+js/flower-burst.js   hiệu ứng hoa nổ
+js/event-details.js  ngày, lịch, đếm ngược, địa điểm
+js/gallery.js        album + xem ảnh lớn
+js/wishes.js         gửi + hiện lời chúc trên thiệp
+js/wish-service.js   gọi Firebase (đọc/ghi/ẩn/xóa, đăng nhập)
+js/firebase-config.js  cấu hình Firebase
+js/admin.js          khởi động trang admin + đăng nhập
+js/guest-links.js    tạo link hàng loạt, sao chép, CSV
+js/wish-manager.js   quản lý lời chúc trong admin
+js/csv.js            xuất CSV (UTF-8, mở đúng tiếng Việt trong Excel)
+assets/images/       ảnh người tốt nghiệp + og-share.jpg
+assets/decor/        hoa ly, thiên nga, nơ, khung ngọc trai, họa tiết;
+                     lily-bloom.svg + blossom.svg cho hiệu ứng hoa nổ (SVG)
+assets/audio/        sugar.m4a (3,1 MB, 4:12) – phần bài hát trong file .mp4 gốc (0:42.4 → 4:54.8),
+                     đã bỏ đoạn mở đầu video và khoảng lặng cuối;
+                     file .mp4 gốc (68 MB) được giữ trên máy nhưng không đẩy lên (.gitignore)
+```
+
+Trang thiệp không tải `admin.js`, `guest-links.js`, `wish-manager.js` hay `csv.js`.
+
+## Nhân bản cho đơn sau
+
+1. Sao chép cả thư mục, đổi tên.
+2. Xóa ảnh trong `assets/images/` và nhạc trong `assets/audio/`.
+3. Thay toàn bộ dữ liệu trong `invitation.json`.
+4. Đổi mã đơn `khanhlinh-2026` ở **cả hai** chỗ: `js/firebase-config.js` (`path`) và `database.rules.json`.
+5. Đổi slug `khanhlinh` và tên dự án ở các chỗ sau:
+   - `_redirects`;
+   - `admin.js` (link dự phòng);
+   - `siteUrl` trong `invitation.json`;
+   - các thẻ meta trong `index.html`.
+6. Tạo repo GitHub mới và một dự án Cloudflare Pages mới theo tên mới.
+7. Đổi `GUEST_SESSION_KEY` trong `js/wish-service.js`.
+8. Làm ảnh `og-share.jpg` mới.
+9. Đổi màu trong `:root` và thay lại họa tiết cho khác thiệp cũ.

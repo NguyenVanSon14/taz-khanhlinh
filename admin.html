@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <meta name="referrer" content="no-referrer">
+  <title>Quản trị thiệp tốt nghiệp</title>
+  <link rel="icon" href="assets/decor/bow.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/admin.css">
+  <script src="js/admin.js" type="module"></script>
+</head>
+<body>
+  <header class="admin-header">
+    <p class="kicker">TAZ Invitation · Quản trị</p>
+    <h1>Thiệp lễ tốt nghiệp</h1>
+    <p>Tạo link mời riêng cho từng khách và quản lý lời chúc.</p>
+  </header>
+
+  <main class="admin-main">
+    <section class="panel" aria-labelledby="links-title">
+      <h2 id="links-title">1. Tạo link mời riêng</h2>
+      <form id="links-form" class="stack">
+        <label for="site-url">Đường dẫn thiệp</label>
+        <input id="site-url" type="url" required placeholder="https://…/khanhlinh" aria-describedby="site-url-help">
+        <p id="site-url-help" class="help">Dùng đường dẫn đã deploy. Link localhost chỉ mở được trên máy này.</p>
+
+        <label for="guest-names">Danh xưng + tên — mỗi dòng một người</label>
+        <textarea id="guest-names" rows="6" placeholder="Thầy Minh&#10;Ông nội&#10;Cô Lan và gia đình"></textarea>
+        <p class="help">Mỗi tên tối đa 80 ký tự. Dòng trống và tên trùng sẽ được bỏ qua.</p>
+        <button class="btn" type="submit">Tạo link</button>
+        <p id="links-status" class="status" role="status"></p>
+      </form>
+      <div id="links-result" hidden>
+        <div class="toolbar">
+          <button id="copy-all-links" class="btn btn-light" type="button">Sao chép tất cả</button>
+          <button id="download-links" class="btn btn-light" type="button">Tải CSV</button>
+        </div>
+        <ol id="links-list" class="link-list"></ol>
+      </div>
+    </section>
+
+    <section class="panel" aria-labelledby="wishes-title">
+      <h2 id="wishes-title">2. Quản lý lời chúc</h2>
+
+      <form id="login-form" class="stack login-form">
+        <p class="help">Đăng nhập bằng tài khoản admin đã tạo trong Firebase Authentication.</p>
+        <label for="login-email">Email</label>
+        <input id="login-email" type="email" autocomplete="username" required>
+        <label for="login-password">Mật khẩu</label>
+        <input id="login-password" type="password" autocomplete="current-password" required>
+        <button id="login-submit" class="btn" type="submit">Đăng nhập</button>
+        <p id="login-status" class="status" role="status"></p>
+      </form>
+
+      <div id="manager" hidden>
+        <div class="account-bar">
+          <span>Đang đăng nhập: <strong id="admin-email"></strong></span>
+          <button id="logout" class="btn btn-light" type="button">Đăng xuất</button>
+        </div>
+        <div class="toolbar">
+          <label class="search">
+            <span class="visually-hidden">Tìm theo tên</span>
+            <input id="wish-search" type="search" placeholder="Tìm theo tên…">
+          </label>
+          <label>
+            <span class="visually-hidden">Lọc trạng thái</span>
+            <select id="wish-filter">
+              <option value="all">Tất cả</option>
+              <option value="visible">Đang hiện</option>
+              <option value="hidden">Đã ẩn</option>
+            </select>
+          </label>
+          <button id="wish-refresh" class="btn btn-light" type="button">Tải lại</button>
+          <button id="wish-export" class="btn btn-light" type="button">Xuất CSV</button>
+        </div>
+        <p id="wish-summary" class="status" role="status"></p>
+        <ol id="admin-wish-list" class="admin-wish-list"></ol>
+      </div>
+    </section>
+  </main>
+  <noscript><p class="admin-main">Cần bật JavaScript để dùng trang quản trị.</p></noscript>
+</body>
+</html>

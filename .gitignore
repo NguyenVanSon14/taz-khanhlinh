@@ -1,0 +1,8 @@
+# Video gốc 68 MB: không đẩy lên GitHub, Cloudflare Pages không nhận file > 25 MB.
+# Thiệp chỉ dùng assets/audio/sugar.m4a.
+assets/audio/*.mp4
+.wrangler/
+node_modules/
+.vercel/
+Thumbs.db
+desktop.ini
