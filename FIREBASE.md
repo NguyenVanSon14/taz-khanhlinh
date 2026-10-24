@@ -71,6 +71,8 @@ Muốn thêm admin thứ hai thì lặp lại Bước 5–6. Muốn thu hồi qu
 1. **Realtime Database → Rules**.
 2. Xóa nội dung cũ, dán **toàn bộ** nội dung file `database.rules.json` → bấm **Publish**.
 
+> ✅ **Đơn này đang dùng chung project `graduation-65518` với Graduation_1.** Vì vậy **không** dán file `database.rules.json` ở đây, mà dán file gộp `D:\Taz_thiep\firebase-graduation-65518.rules.json` (gồm cả `graduation-2026`, `khanhlinh-2026` và `admins`). Lần sau thêm thiệp mới vào project này thì cũng gộp tiếp vào file đó.
+>
 > ⚠️ Rules áp dụng cho **cả project**. Nếu project này đang dùng chung cho thiệp khác (ví dụ Graduation_1 với `invitations/graduation-2026`), đừng dán đè. Hãy gộp: giữ khối của thiệp cũ và thêm khối `"khanhlinh-2026": { … }` bên trong `"invitations"`, cùng khối `"admins"`. Cách đơn giản nhất là dùng project Firebase riêng cho đơn này.
 
 Rules này đảm bảo:
