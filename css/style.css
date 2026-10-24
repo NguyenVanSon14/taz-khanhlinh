@@ -58,7 +58,7 @@ button, input, textarea { font: inherit; color: inherit; }
   letter-spacing: 0.24em; text-transform: uppercase;
 }
 .script { font-family: var(--font-script); font-weight: 700; color: var(--ink); line-height: 1.15; }
-.section { padding: 72px var(--gutter); }
+.section { padding: 72px var(--gutter); overflow-x: clip; }  /* khối trượt ngang khi chờ hiện không làm tràn màn hình */
 .container { width: 100%; max-width: 1040px; margin: 0 auto; text-align: center; }
 .section-title {
   margin-top: 6px;
@@ -467,12 +467,99 @@ body.is-open .hero-text > :nth-child(n + 4) { animation-delay: 0.36s; }
   box-shadow: var(--shadow);
 }
 .music-icon { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--accent); }
+.music-icon svg { width: 15px; height: 15px; fill: none; stroke: var(--ink-strong); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.music-icon circle { fill: var(--ink-strong); }
+.cue-arrow {
+  width: 14px; height: 14px; margin-left: 4px; vertical-align: -2px;
+  fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round;
+  animation: cue-bob 1.8s ease-in-out infinite;
+}
+@keyframes cue-bob { 50% { transform: translateY(3px); } }
 .music-toggle[aria-pressed="true"] .music-icon { animation: spin 4s linear infinite; }
 @keyframes spin { to { transform: rotate(360deg); } }
 
-/* ---------- Hiện dần khi cuộn (chỉ khi JS chạy) ---------- */
-.js-ready .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.8s ease, transform 0.8s ease; }
-.js-ready .reveal.is-visible { opacity: 1; transform: none; }
+/* ==========================================================
+   HIỆU ỨNG CUỘN (js/scroll-effects.js)
+   Chỉ ẩn khi JS chạy (.js-ready). data-from = hướng khối đi vào:
+   "below" khi đang cuộn xuống, "above" khi đang cuộn lên.
+   ========================================================== */
+.js-ready [data-anim] {
+  transition:
+    opacity 0.9s ease var(--delay, 0s),
+    transform 1s cubic-bezier(0.2, 0.75, 0.2, 1) var(--delay, 0s),
+    filter 0.9s ease var(--delay, 0s);
+}
+.js-ready [data-anim]:not(.is-in) { opacity: 0; }
+.js-ready [data-anim="rise"]:not(.is-in) { transform: translateY(46px); }
+.js-ready [data-anim="rise"][data-from="above"]:not(.is-in) { transform: translateY(-46px); }
+.js-ready [data-anim="left"]:not(.is-in) { transform: translate(-70px, 24px) rotate(-3deg); }
+.js-ready [data-anim="right"]:not(.is-in) { transform: translate(70px, 24px) rotate(3deg); }
+.js-ready [data-anim="left"][data-from="above"]:not(.is-in) { transform: translate(-70px, -24px) rotate(3deg); }
+.js-ready [data-anim="right"][data-from="above"]:not(.is-in) { transform: translate(70px, -24px) rotate(-3deg); }
+.js-ready [data-anim="zoom"]:not(.is-in) { transform: scale(0.8); filter: blur(6px); }
+.js-ready [data-anim="pop"]:not(.is-in) { transform: scale(0.6); }
+/* Thẻ ngày lật như mở một tấm thiệp */
+.js-ready [data-anim="flip"]:not(.is-in) { transform: perspective(1000px) rotateY(-75deg) scale(0.9); }
+/* Lá thư mở ra như tờ giấy gấp */
+.js-ready [data-anim="unfold"] { transform-origin: 50% 0; }
+.js-ready [data-anim="unfold"][data-from="above"] { transform-origin: 50% 100%; }
+.js-ready [data-anim="unfold"]:not(.is-in) { transform: perspective(1200px) rotateX(-70deg); }
+.js-ready [data-anim="unfold"][data-from="above"]:not(.is-in) { transform: perspective(1200px) rotateX(70deg); }
+
+/* Gạch hạt ngọc dưới tiêu đề: vẽ dần khi khối hiện ra */
+.section-title::after {
+  content: ""; display: block; width: 84px; height: 8px; margin: 12px auto 0;
+  background: radial-gradient(circle, var(--accent-deep) 2.4px, transparent 2.9px) center / 12px 8px repeat-x;
+  transition: transform 0.9s cubic-bezier(0.2, 0.75, 0.2, 1) 0.3s;
+}
+.js-ready [data-anim]:not(.is-in) .section-title::after { transform: scaleX(0); }
+
+/* Lịch: các ngày bật lần lượt, ngày lễ nhịp nhẹ như tim đập */
+.js-ready .date-card .cal-day {
+  transition: opacity 0.4s ease, transform 0.5s cubic-bezier(0.3, 1.5, 0.5, 1);
+  transition-delay: calc(var(--i, 0) * 16ms + 0.35s);
+}
+.js-ready .date-card:not(.is-in) .cal-day { opacity: 0; transform: scale(0.3); }
+.date-card.is-in .cal-day.is-event { animation: heart-beat 1.8s ease-in-out 1.2s infinite; }
+@keyframes heart-beat {
+  0%, 100% { box-shadow: 0 0 0 3px var(--accent); }
+  30% { box-shadow: 0 0 0 7px color-mix(in srgb, var(--accent) 45%, transparent); }
+}
+
+/* Ô đếm ngược bật lần lượt */
+.js-ready .countdown p { transition: opacity 0.5s ease, transform 0.6s cubic-bezier(0.3, 1.5, 0.5, 1); }
+.js-ready .countdown:not(.is-in) p { opacity: 0; transform: translateY(20px) scale(0.8); }
+.countdown p:nth-child(2) { transition-delay: 0.1s; }
+.countdown p:nth-child(3) { transition-delay: 0.2s; }
+.countdown p:nth-child(4) { transition-delay: 0.3s; }
+
+/* Lời chúc trượt vào lần lượt */
+.wish-item { animation: wish-in 0.7s cubic-bezier(0.2, 0.75, 0.2, 1) both; animation-delay: calc(var(--i, 0) * 70ms); }
+@keyframes wish-in { from { opacity: 0; transform: translateX(-30px); } }
+
+/* Trang trí trôi theo cuộn: dùng thuộc tính translate để không đè transform xoay sẵn có */
+[data-parallax] { translate: 0 var(--parallax, 0px); will-change: translate; }
+
+/* Cánh hoa rơi nhẹ khi xem thiệp */
+.petal-rain { position: fixed; inset: 0; z-index: 30; overflow: hidden; pointer-events: none; }
+.rain-item {
+  position: absolute; top: -40px; display: block;
+  width: calc(14px * var(--size, 1)); height: calc(20px * var(--size, 1));
+  opacity: 0.75;
+  animation: petal-fall 14s linear infinite;
+}
+span.rain-item {
+  border-radius: 80% 0 80% 0;
+  background: linear-gradient(135deg, var(--ivory), var(--accent) 70%, var(--accent-deep));
+}
+img.rain-item { width: calc(22px * var(--size, 1)); height: calc(22px * var(--size, 1)); }
+@keyframes petal-fall {
+  0% { transform: translate(0, 0) rotate(0deg); }
+  25% { transform: translate(var(--sway), 27vh) rotate(calc(var(--spin) * 0.25)); }
+  50% { transform: translate(0, 54vh) rotate(calc(var(--spin) * 0.5)); }
+  75% { transform: translate(calc(var(--sway) * -1), 81vh) rotate(calc(var(--spin) * 0.75)); }
+  100% { transform: translate(0, calc(100vh + 80px)) rotate(var(--spin)); }
+}
 
 /* ==========================================================
    MÀN HÌNH LỚN
@@ -499,7 +586,8 @@ body.is-open .hero-text > :nth-child(n + 4) { animation-delay: 0.36s; }
   .hero-name { font-size: 4.8rem; }
   .hero-date { font-size: 1.35rem; }
   .invite-body { font-size: 1.2rem; }
-  .hero-lily { right: auto; left: -50px; top: -40px; width: 240px; transform: rotate(-20deg); }
+  .hero-lily { right: auto; left: -40px; top: 24px; width: 230px; transform: rotate(-20deg); }
+  .wishes-intro .section-title::after { margin-left: 0; }
   .invite-inner { grid-template-columns: 1fr 1fr; align-items: center; }
   .wishes-layout { grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); align-items: start; text-align: left; }
   .wishes-intro { text-align: left; }
@@ -514,5 +602,8 @@ body.is-open .hero-text > :nth-child(n + 4) { animation-delay: 0.36s; }
     animation-duration: 0.01ms !important; animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important; transition-delay: 0s !important;
   }
-  .js-ready .reveal { opacity: 1; transform: none; }
+  .js-ready [data-anim] { opacity: 1; transform: none; filter: none; }
+  .js-ready .date-card .cal-day, .js-ready .countdown p { opacity: 1; transform: none; }
+  .petal-rain { display: none; }
+  [data-parallax] { translate: none; }
 }

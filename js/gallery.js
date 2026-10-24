@@ -39,7 +39,10 @@ export function renderGallery(list) {
   images.forEach((src, index) => {
     const button = document.createElement("button");
     button.type = "button";
-    button.className = "gallery-item reveal";
+    button.className = "gallery-item";
+    // Ảnh trong album xuất hiện xen kẽ: từ trái, phóng to, từ phải
+    button.dataset.anim = ["left", "zoom", "right"][index % 3];
+    button.style.setProperty("--delay", `${(index % 3) * 90}ms`);
     button.setAttribute("aria-label", `Xem ảnh ${index + 1} cỡ lớn`);
     const img = document.createElement("img");
     img.dataset.src = src;

@@ -5,6 +5,7 @@ import { loadInvitation } from "./invitation-data.js";
 import { renderEventDetails } from "./event-details.js";
 import { renderGallery } from "./gallery.js";
 import { initWishes } from "./wishes.js";
+import { initScrollEffects } from "./scroll-effects.js";
 
 function renderFields(data) {
   const study = [data.degree, data.major, data.university].filter(Boolean).join(" · ");
@@ -22,23 +23,6 @@ function renderFields(data) {
   }
 }
 
-function initReveal() {
-  const items = document.querySelectorAll(".reveal");
-  if (!("IntersectionObserver" in window)) {
-    items.forEach((item) => item.classList.add("is-visible"));
-    return;
-  }
-  // Mỗi khối chỉ hiện dần một lần.
-  const observer = new IntersectionObserver((entries) => {
-    for (const entry of entries) {
-      if (!entry.isIntersecting) continue;
-      entry.target.classList.add("is-visible");
-      observer.unobserve(entry.target);
-    }
-  }, { rootMargin: "0px 0px -8% 0px" });
-  items.forEach((item) => observer.observe(item));
-}
-
 renderGuestName(readGuestName());
 initOpening();
 
@@ -52,5 +36,5 @@ if (ok) {
 renderGallery(data.galleryImages);
 setMusicSource(data.audioUrl);
 document.body.classList.add("js-ready");
-initReveal();
+initScrollEffects();
 initWishes();

@@ -49,7 +49,11 @@ function wishItem(wish) {
 }
 
 function renderList() {
-  list.replaceChildren(...wishes.slice(0, shown).map(wishItem));
+  list.replaceChildren(...wishes.slice(0, shown).map((wish, index) => {
+    const item = wishItem(wish);
+    item.style.setProperty("--i", String(index % PAGE_SIZE));
+    return item;
+  }));
   moreButton.hidden = wishes.length <= shown;
   if (wishes.length) boardStatus.hidden = true;
   else setStatus(boardStatus, "Hãy là người đầu tiên gửi lời chúc nhé!");

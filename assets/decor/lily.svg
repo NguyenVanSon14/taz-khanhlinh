@@ -5,8 +5,8 @@
       <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="7" result="noise"/>
       <feDisplacementMap in="SourceGraphic" in2="noise" scale="4" xChannelSelector="R" yChannelSelector="G"/>
     </filter>
-    <filter id="wash" x="-40%" y="-40%" width="180%" height="180%">
-      <feGaussianBlur stdDeviation="12"/>
+    <filter id="wash" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="9"/>
     </filter>
     <radialGradient id="petal" cx="120" cy="118" r="96" gradientUnits="userSpaceOnUse">
       <stop offset="0" stop-color="#E9AFBA"/>
@@ -31,7 +31,8 @@
     <path id="p" d="M0 0C-25-20-31-58-2-96C3-99 7-96 6-92C31-56 23-20 0 0Z"/>
   </defs>
 
-  <ellipse cx="120" cy="120" rx="84" ry="74" fill="#F2D3D6" opacity="0.55" filter="url(#wash)"/>
+  <!-- Vệt màu nước sau hoa: đủ nhỏ để mờ hết trong khung 240x320, không lộ mép vuông -->
+  <ellipse cx="120" cy="120" rx="62" ry="54" fill="#F6BFCC" opacity="0.5" filter="url(#wash)"/>
 
   <g filter="url(#wc)">
     <!-- Cành, lá, nụ -->

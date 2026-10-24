@@ -42,6 +42,7 @@ function renderCalendar(date) {
     const cell = document.createElement("span");
     cell.className = d === day ? "cal-day is-event" : "cal-day";
     cell.textContent = String(d);
+    cell.style.setProperty("--i", String(d));
     calendar.append(cell);
   }
 }

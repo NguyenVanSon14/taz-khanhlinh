@@ -65,3 +65,29 @@ export function burstFlowers(x, y, container = document.body, count = window.inn
   }
   Promise.all(animations).then(() => layer.remove());
 }
+
+// Cánh hoa rơi nhẹ suốt lúc xem thiệp (ít hạt, chạy bằng CSS nên nhẹ máy).
+export function startPetalRain(count = window.innerWidth < 600 ? 7 : 11) {
+  if (document.querySelector(".petal-rain")) return;
+  const layer = document.createElement("div");
+  layer.className = "petal-rain";
+  layer.setAttribute("aria-hidden", "true");
+  for (let i = 0; i < count; i += 1) {
+    const petal = document.createElement(i % 4 === 0 ? "img" : "span");
+    if (petal.tagName === "IMG") {
+      petal.src = IMAGES[1];
+      petal.alt = "";
+    }
+    petal.className = "rain-item";
+    const duration = random(11, 18);
+    petal.style.left = `${random(2, 96)}%`;
+    petal.style.setProperty("--sway", `${random(-70, 70).toFixed(0)}px`);
+    petal.style.setProperty("--spin", `${random(240, 720).toFixed(0)}deg`);
+    petal.style.setProperty("--size", random(0.7, 1.2).toFixed(2));
+    petal.style.animationDuration = `${duration.toFixed(1)}s`;
+    // Độ trễ âm để cánh hoa rải đều ngay từ đầu thay vì rơi cùng lúc
+    petal.style.animationDelay = `${(-random(0, duration)).toFixed(1)}s`;
+    layer.append(petal);
+  }
+  document.body.append(layer);
+}

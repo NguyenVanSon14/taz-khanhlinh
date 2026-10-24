@@ -28,7 +28,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@500;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
   <script src="js/main.js" type="module"></script>
-  <noscript><style>.cover{display:none}body.is-locked{overflow:auto}.reveal{opacity:1;transform:none}</style></noscript>
+  <noscript><style>.cover{display:none}body.is-locked{overflow:auto}[data-anim]{opacity:1;transform:none}</style></noscript>
 </head>
 <body class="is-locked">
   <!-- Màn mở thiệp: một món quà buộc nơ, chạm vào nơ để tháo -->
@@ -82,34 +82,34 @@
     <a class="skip-link" href="#invitation">Đến lời mời</a>
 
     <header id="top" class="hero">
-      <img class="hero-lily" src="assets/decor/lily.svg" alt="" width="240" height="320">
+      <img class="hero-lily" data-parallax="0.35" src="assets/decor/lily.svg" alt="" width="240" height="320">
       <div class="hero-text">
         <p class="eyebrow">Graduation Day</p>
         <h1 id="hero-title" class="hero-title" tabindex="-1">Lễ Tốt Nghiệp</h1>
         <p class="hero-name script" data-field="graduateName" data-fallback="Tân cử nhân">Tân cử nhân</p>
         <p class="hero-study" data-field="study" hidden></p>
         <p class="hero-date"><span data-date="short">03 · 11 · 2026</span></p>
-        <a class="scroll-cue" href="#invitation">Xem lời mời <span aria-hidden="true">↓</span></a>
+        <a class="scroll-cue" href="#invitation">Xem lời mời <svg class="cue-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5"/></svg></a>
       </div>
       <figure class="hero-portrait">
         <img class="hero-bow" src="assets/decor/bow.svg" alt="" width="200" height="140">
         <div class="pearl-frame">
           <img data-image="coverImage" src="assets/images/graduate-diploma-portrait.jpg" alt="Tân cử nhân trong lễ phục, cầm bằng tốt nghiệp" width="1065" height="1600" fetchpriority="high">
         </div>
-        <img class="hero-swan" src="assets/decor/swan.svg" alt="" width="220" height="170">
+        <img class="hero-swan" data-parallax="-0.2" src="assets/decor/swan.svg" alt="" width="220" height="170">
       </figure>
     </header>
 
     <main>
       <section id="invitation" class="invite section" aria-labelledby="guest-heading">
         <div class="invite-inner">
-          <div class="invite-text reveal">
+          <div class="invite-text" data-anim="left">
             <p class="eyebrow">Trân trọng kính mời</p>
             <h2 id="guest-heading" class="guest-name invite-guest" data-guest-name>Quý khách</h2>
             <p class="invite-body">đến chung vui cùng <strong class="script-inline" data-field="graduateName" data-fallback="tân cử nhân">tân cử nhân</strong> trong ngày lễ tốt nghiệp — dấu mốc khép lại những năm tháng giảng đường và mở ra một hành trình mới.</p>
             <p class="divider" aria-hidden="true"><img src="assets/decor/bow.svg" alt="" width="60" height="42" loading="lazy"></p>
           </div>
-          <figure class="arch-photo reveal">
+          <figure class="arch-photo" data-anim="right">
             <img data-image="invitationImage" src="assets/images/graduate-hallway-glance.jpg" alt="Tân cử quay sau lưng" width="1600" height="1065" loading="lazy">
           </figure>
         </div>
@@ -117,32 +117,34 @@
 
       <section id="letter" class="letter section" aria-labelledby="letter-title" hidden>
         <div class="container">
-          <div class="reveal">
+          <div data-anim="rise">
             <p class="eyebrow">A little letter</p>
             <h2 id="letter-title" class="section-title">Đôi lời gửi bạn</h2>
           </div>
-          <article class="letter-paper reveal">
+          <article class="letter-paper" data-anim="unfold">
             <img class="letter-seal" src="assets/decor/bow.svg" alt="" width="200" height="140" loading="lazy">
             <p class="letter-greeting">Gửi <span data-guest-name>Quý khách</span>,</p>
             <p class="letter-body" data-field="message"></p>
             <p class="letter-sign">Thương mến,</p>
             <p class="letter-name" data-field="graduateName" data-fallback="Tân cử nhân">Tân cử nhân</p>
-            <img class="letter-lily" src="assets/decor/lily.svg" alt="" width="240" height="320" loading="lazy">
+            <img class="letter-lily" data-parallax="0.25" src="assets/decor/lily.svg" alt="" width="240" height="320" loading="lazy">
           </article>
         </div>
       </section>
 
       <section id="event" class="event section" aria-labelledby="event-title">
-        <div class="container reveal">
-          <p class="eyebrow">Save the date</p>
-          <h2 id="event-title" class="section-title">Ngày chung vui</h2>
-          <div class="date-card">
+        <div class="container">
+          <div data-anim="rise">
+            <p class="eyebrow">Save the date</p>
+            <h2 id="event-title" class="section-title">Ngày chung vui</h2>
+          </div>
+          <div class="date-card" data-anim="flip">
             <p id="event-weekday" class="date-weekday">Thứ Ba</p>
             <p class="date-row"><span id="event-month" class="date-side">Tháng 11</span><span id="event-day" class="date-day">03</span><span id="event-year" class="date-side">2026</span></p>
             <p id="event-time" class="date-time" hidden></p>
             <div id="calendar" class="calendar" aria-hidden="true"></div>
           </div>
-          <div id="countdown" class="countdown" role="timer" aria-live="off" hidden>
+          <div id="countdown" class="countdown" role="timer" aria-live="off" data-anim="pop" hidden>
             <p><b id="cd-days">0</b><span>Ngày</span></p>
             <p data-unit="time"><b id="cd-hours">0</b><span>Giờ</span></p>
             <p data-unit="time"><b id="cd-minutes">0</b><span>Phút</span></p>
@@ -153,7 +155,7 @@
       </section>
 
       <section id="location" class="location section" aria-labelledby="location-title" hidden>
-        <div class="container reveal">
+        <div class="container" data-anim="zoom">
           <p class="eyebrow">Địa điểm</p>
           <h2 id="location-title" class="section-title">Hẹn gặp tại</h2>
           <p class="location-venue" data-field="venue" hidden></p>
@@ -164,19 +166,19 @@
 
       <section id="gallery" class="gallery section" aria-labelledby="gallery-title">
         <div class="container">
-          <div class="reveal">
+          <div data-anim="rise">
             <p class="eyebrow">Album</p>
             <h2 id="gallery-title" class="section-title">Khoảnh khắc</h2>
             <p class="section-lead">Một chặng đường, ngàn kỷ niệm — chạm vào ảnh để xem lớn hơn.</p>
           </div>
           <div id="gallery-grid" class="gallery-grid"></div>
-          <img class="gallery-swan" src="assets/decor/swan.svg" alt="" width="220" height="170" loading="lazy">
+          <img class="gallery-swan" data-parallax="0.3" src="assets/decor/swan.svg" alt="" width="220" height="170" loading="lazy">
         </div>
       </section>
 
       <section id="wishes" class="wishes section" aria-labelledby="wishes-title">
         <div class="container wishes-layout">
-          <div class="wishes-intro reveal">
+          <div class="wishes-intro" data-anim="left">
             <p class="eyebrow">Sổ lưu bút</p>
             <h2 id="wishes-title" class="section-title">Gửi lời chúc</h2>
             <p class="section-lead">Đôi dòng nhắn gửi của bạn sẽ là món quà thật đẹp cho ngày hôm nay.</p>
@@ -190,7 +192,7 @@
               <p id="wish-status" class="form-status" role="status"></p>
             </form>
           </div>
-          <div class="wish-board reveal">
+          <div class="wish-board" data-anim="right">
             <p id="wish-board-status" class="wish-board-status" role="status">Lời chúc sẽ hiện ở đây.</p>
             <ol id="wish-list" class="wish-list"></ol>
             <button id="wish-more" class="text-button" type="button" hidden>Xem thêm lời chúc</button>
@@ -200,12 +202,12 @@
     </main>
 
     <footer class="closing section">
-      <div class="container reveal">
+      <div class="container" data-anim="rise">
         <div class="closing-frame">
           <div class="pearl-frame pearl-frame-small">
             <img data-image="closingImage" src="assets/images/graduate-gown-bouquet.jpg" alt="Tân cử nhân trong lễ phục, ôm bó hoa" width="1064" height="1600" loading="lazy">
           </div>
-          <div class="closing-swans" aria-hidden="true">
+          <div class="closing-swans" data-parallax="-0.15" aria-hidden="true">
             <img src="assets/decor/swan.svg" alt="" width="220" height="170" loading="lazy">
             <img class="swan-mirror" src="assets/decor/swan.svg" alt="" width="220" height="170" loading="lazy">
           </div>
@@ -219,7 +221,7 @@
   </div>
 
   <button id="music-toggle" class="music-toggle" type="button" aria-pressed="false" hidden>
-    <span class="music-icon" aria-hidden="true">♪</span><span id="music-label">Bật nhạc</span>
+    <span class="music-icon" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M6 12.5V3.2l7-1.4v8.7"/><circle cx="4.3" cy="12.5" r="1.8"/><circle cx="11.3" cy="10.5" r="1.8"/></svg></span><span id="music-label">Bật nhạc</span>
   </button>
   <audio id="bg-audio" loop preload="none"></audio>
 

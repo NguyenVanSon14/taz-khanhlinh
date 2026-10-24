@@ -8,6 +8,8 @@ Thiệp tông hồng phấn cổ điển, gồm khung oval ngọc trai, nơ hồ
 
 Máy bật "giảm chuyển động" thì thiệp mở ngay, không có hoa nổ.
 
+Khi cuộn: mỗi phần có kiểu hiện riêng (trượt trái/phải, phóng to, thẻ ngày lật, lá thư mở như giấy gấp, lịch bật từng ngày) và **chạy lại theo hướng cuộn** mỗi lần lướt lên/xuống. Hoa ly, thiên nga trôi theo cuộn (parallax), cánh hoa rơi nhẹ. Code ở `js/scroll-effects.js`; muốn đổi kiểu hiện của một khối thì sửa thuộc tính `data-anim` trong `index.html` (`rise`, `left`, `right`, `zoom`, `flip`, `unfold`, `pop`).
+
 Viết bằng HTML/CSS/JS thuần, không cần build.
 
 - Nội dung lấy từ `invitation.json`.
@@ -86,7 +88,7 @@ Cấu hình sẵn trong thư mục:
 
 - `_redirects`: `/khanhlinh` mở `index.html`; `/khanhlinh/…` trỏ về đúng CSS/JS/ảnh.
 - `_headers`: gắn `noindex` cho trang admin, tắt cache `invitation.json` để sửa nội dung có hiệu lực ngay, và đặt cache cho ảnh share.
-- `.gitignore`: không đẩy file video `.mp4` gốc (68 MB). Cloudflare Pages không nhận file lớn hơn 25 MB; thiệp chỉ dùng `sugar.m4a`.
+- `.gitignore`: không đẩy file video `.mp4` gốc. Cloudflare Pages không nhận file lớn hơn 25 MB; thiệp chỉ dùng file `.m4a` đã tách sẵn.
 
 ### Lần đầu: nối Cloudflare Pages với GitHub (làm 1 lần)
 
@@ -130,7 +132,8 @@ js/main.js           khởi động thiệp
 js/invitation-data.js  đọc + làm sạch invitation.json
 js/guest-name.js     đọc ?name= / ?guest=, hiển thị tên khách
 js/opening.js        màn tháo nơ + thẻ tên + nhạc
-js/flower-burst.js   hiệu ứng hoa nổ
+js/flower-burst.js   hiệu ứng hoa nổ + cánh hoa rơi
+js/scroll-effects.js hiệu ứng khi cuộn + parallax
 js/event-details.js  ngày, lịch, đếm ngược, địa điểm
 js/gallery.js        album + xem ảnh lớn
 js/wishes.js         gửi + hiện lời chúc trên thiệp
@@ -143,9 +146,8 @@ js/csv.js            xuất CSV (UTF-8, mở đúng tiếng Việt trong Excel)
 assets/images/       ảnh người tốt nghiệp + og-share.jpg
 assets/decor/        hoa ly, thiên nga, nơ, khung ngọc trai, họa tiết;
                      lily-bloom.svg + blossom.svg cho hiệu ứng hoa nổ (SVG)
-assets/audio/        sugar.m4a (3,1 MB, 4:12) – phần bài hát trong file .mp4 gốc (0:42.4 → 4:54.8),
-                     đã bỏ đoạn mở đầu video và khoảng lặng cuối;
-                     file .mp4 gốc (68 MB) được giữ trên máy nhưng không đẩy lên (.gitignore)
+assets/audio/        it-aint-me.m4a (1,3 MB, 3:35) – Kygo & Selena Gomez "It Ain't Me", lấy từ file .mp4 gốc,
+                     bỏ 6 giây im lặng cuối, không nén lại; file .mp4 gốc giữ trên máy, không đẩy lên (.gitignore)
 ```
 
 Trang thiệp không tải `admin.js`, `guest-links.js`, `wish-manager.js` hay `csv.js`.

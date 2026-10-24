@@ -1,6 +1,6 @@
 // Màn mở thiệp và nhạc nền. Nhạc chỉ phát sau khi khách bấm mở.
 // Trình tự: tháo nơ → hoa nổ → thẻ tên khách bật ra (dừng ~2 giây, chạm để bỏ qua) → vào thiệp.
-import { burstFlowers, preloadBurst } from "./flower-burst.js";
+import { burstFlowers, preloadBurst, startPetalRain } from "./flower-burst.js";
 
 const cover = document.getElementById("cover");
 const openButton = document.getElementById("open-button");
@@ -41,6 +41,7 @@ function finishOpening() {
   document.body.classList.add("is-open");
   page.inert = false;
   if (audio.src) toggle.hidden = false;
+  if (!reducedMotion()) startPetalRain();
   document.getElementById("hero-title").focus({ preventScroll: true });
 }
 
