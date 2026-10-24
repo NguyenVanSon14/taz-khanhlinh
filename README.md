@@ -49,7 +49,7 @@ Viết bằng HTML/CSS/JS thuần, không cần build.
 
 **Đổi màu hoặc font:** chỉ sửa khối `:root` ở đầu `css/style.css`.
 
-**Khi đổi ngày lễ,** cập nhật thêm các thẻ `<title>` và `og:*` trong `index.html`, cùng ảnh `assets/images/og-share.jpg` (1200×630). Facebook và Zalo đọc trực tiếp HTML chứ không đọc `invitation.json`.
+**Khi đổi ngày lễ,** cập nhật thêm các thẻ `<title>` và `og:*` trong `index.html`, Facebook và Zalo đọc trực tiếp HTML chứ không đọc `invitation.json`. Ảnh hiện kèm khi gửi link là `assets/images/og-staircase.jpg` (1200×630, chỉ là ảnh chụp, không có chữ nên không cần làm lại khi đổi ngày).
 
 ## Link mời riêng cho từng khách
 
@@ -136,7 +136,7 @@ js/admin.js          khởi động trang admin + đăng nhập
 js/guest-links.js    tạo link hàng loạt, sao chép, CSV
 js/wish-manager.js   quản lý lời chúc trong admin
 js/csv.js            xuất CSV (UTF-8, mở đúng tiếng Việt trong Excel)
-assets/images/       ảnh người tốt nghiệp + og-share.jpg
+assets/images/       ảnh người tốt nghiệp + og-staircase.jpg (ảnh hiện kèm link)
 assets/decor/        hoa ly, thiên nga, nơ, khung ngọc trai, họa tiết;
                      lily-bloom.svg + blossom.svg cho hiệu ứng hoa nổ (SVG)
 assets/audio/        it-aint-me.m4a (1,3 MB, 3:35) – Kygo & Selena Gomez "It Ain't Me", lấy từ file .mp4 gốc,
@@ -158,5 +158,5 @@ Trang thiệp không tải `admin.js`, `guest-links.js`, `wish-manager.js` hay `
    - các thẻ meta trong `index.html`.
 6. Tạo repo GitHub mới và một dự án Cloudflare Pages mới theo tên mới.
 7. Đổi `GUEST_SESSION_KEY` trong `js/wish-service.js`.
-8. Làm ảnh `og-share.jpg` mới.
+8. Làm ảnh xem trước 1200×630 mới (đặt tên file mới để Zalo/Facebook không giữ ảnh cũ) và sửa đường dẫn trong `index.html`, `_headers`.
 9. Đổi màu trong `:root` và thay lại họa tiết cho khác thiệp cũ.

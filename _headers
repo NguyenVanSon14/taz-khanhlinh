@@ -13,6 +13,6 @@
 /invitation.json
   Cache-Control: no-cache
 
-/assets/images/og-share.jpg
+/assets/images/og-staircase.jpg
   Cache-Control: public, max-age=86400
   Access-Control-Allow-Origin: *
