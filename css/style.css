@@ -375,19 +375,67 @@ body.is-open .hero-text > :nth-child(n + 4) { animation-delay: 0.36s; }
   display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-flow: dense; gap: 10px;
   margin-top: 30px;
 }
+/* Khung ảnh: viền satin ngà ánh hồng, chỉ mảnh bên trong, ngọc trai ở 4 góc */
 .gallery-item {
-  position: relative; display: block; width: 100%; padding: 0; overflow: hidden;
+  --frame-glow: color-mix(in srgb, var(--accent) 55%, transparent);
+  position: relative; display: block; width: 100%; padding: 10px; overflow: hidden;
   aspect-ratio: 3 / 4;
-  border: 6px solid var(--ivory); border-radius: 18px;
-  background: var(--pearl); box-shadow: var(--shadow);
+  border: 0; border-radius: 20px;
+  background: linear-gradient(145deg,
+    var(--ivory) 0%, color-mix(in srgb, var(--accent) 35%, var(--ivory)) 30%, var(--ivory) 52%,
+    color-mix(in srgb, var(--accent) 60%, var(--ivory)) 100%);
+  box-shadow:
+    0 0 0 1px var(--line),
+    0 16px 30px -20px rgba(116, 48, 74, 0.6),
+    0 0 20px -8px var(--frame-glow);
   cursor: zoom-in;
+  transition: translate 0.35s ease, box-shadow 0.35s ease;
 }
+.gallery-item::before,
+.gallery-item::after { content: ""; position: absolute; inset: 0; z-index: 2; pointer-events: none; }
+.gallery-item::before {
+  inset: 4px; border: 1.5px solid color-mix(in srgb, var(--accent-deep) 55%, transparent); border-radius: 16px;
+}
+/* Hoa nhỏ ở hai góc chéo, ngọc trai ở hai góc còn lại */
+.gallery-item::after {
+  --pearl-dot: #fff 0 1.6px, var(--ivory) 2.4px, color-mix(in srgb, var(--accent) 75%, var(--pearl)) 4.4px, transparent 5.2px;
+  background:
+    url("../assets/decor/blossom.svg") left -3px top -3px / 34px no-repeat,
+    url("../assets/decor/blossom.svg") right -3px bottom -3px / 34px no-repeat,
+    radial-gradient(circle at calc(100% - 12px) 12px, var(--pearl-dot)),
+    radial-gradient(circle at 12px calc(100% - 12px), var(--pearl-dot));
+}
+.gallery-item:hover,
+.gallery-item:focus-visible {
+  translate: 0 -5px;
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--accent-deep) 40%, transparent),
+    0 24px 36px -20px rgba(116, 48, 74, 0.65),
+    0 0 30px -4px var(--frame-glow);
+}
+.gallery-item:focus-visible { outline: 2px solid var(--accent-deep); outline-offset: 3px; }
 .gallery-item.is-wide { grid-column: span 2; aspect-ratio: 3 / 2; }
 /* Ảnh dọc lẻ cuối cùng trên mobile: cho rộng hết hàng để không chừa ô trống */
 .gallery-item.is-feature { grid-column: span 2; aspect-ratio: 4 / 5; }
-.gallery-flip { display: block; width: 100%; height: 100%; overflow: hidden; border-radius: 12px; }
+.gallery-flip {
+  position: relative; display: block; width: 100%; height: 100%; overflow: hidden; border-radius: 11px;
+  /* Chỉ đôi quanh ảnh: trắng rồi hồng */
+  box-shadow: 0 0 0 2px #fff, 0 0 0 3px color-mix(in srgb, var(--accent-deep) 40%, transparent);
+}
 .gallery-item img { width: 100%; height: 100%; object-fit: cover; transition: filter 0.4s ease; }
 .gallery-item:hover img { filter: brightness(1.06) saturate(1.08); }
+
+/* Vệt sáng lướt chéo qua ảnh, mỗi ô lệch nhịp */
+.gallery-flip::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(115deg, transparent 35%, rgba(255, 247, 248, 0.42) 50%, transparent 65%);
+  translate: -130% 0;
+  animation: frame-shine 7.5s ease-in-out infinite paused;
+}
+.gallery-item:nth-child(3n + 2) .gallery-flip::after { animation-delay: -2.5s; }
+.gallery-item:nth-child(3n) .gallery-flip::after { animation-delay: -5s; }
+.gallery-grid.is-live .gallery-flip::after { animation-play-state: running; }
+@keyframes frame-shine { 0%, 72% { translate: -130% 0; } 100% { translate: 130% 0; } }
 
 /* Ảnh tự zoom ra vào chậm (Ken Burns), mỗi ô một hướng và lệch nhịp; chỉ chạy khi album trên màn hình */
 .gallery-item img { animation: kb-in 16s ease-in-out infinite alternate paused; }
@@ -405,7 +453,9 @@ body.is-open .hero-text > :nth-child(n + 4) { animation-delay: 0.36s; }
     opacity 0.9s ease var(--delay, 0s),
     transform 1s cubic-bezier(0.2, 0.75, 0.2, 1) var(--delay, 0s),
     filter 0.9s ease var(--delay, 0s),
-    rotate 0.38s ease-in-out 0s;
+    rotate 0.38s ease-in-out 0s,
+    translate 0.35s ease 0s,
+    box-shadow 0.35s ease 0s;
 }
 .gallery-item.is-flipping { rotate: y 90deg; }
 .gallery-swan { width: 140px; margin: 26px auto 0; }
@@ -627,5 +677,7 @@ img.rain-item { width: calc(22px * var(--size, 1)); height: calc(22px * var(--si
   .js-ready .date-card .cal-day, .js-ready .countdown p { opacity: 1; transform: none; }
   .petal-rain { display: none; }
   .gallery-item img { animation: none; }
+  .gallery-flip::after { display: none; }
+  .gallery-item:hover, .gallery-item:focus-visible { translate: none; }
   [data-parallax] { translate: none; }
 }

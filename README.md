@@ -8,7 +8,7 @@ Thiệp tông hồng phấn cổ điển, gồm khung oval ngọc trai, nơ hồ
 
 Máy bật "giảm chuyển động" thì thiệp mở ngay, không có hoa nổ.
 
-Khi cuộn: mỗi phần có kiểu hiện riêng (trượt trái/phải, phóng to, thẻ ngày lật, lá thư mở như giấy gấp, lịch bật từng ngày) và **chạy lại theo hướng cuộn** mỗi lần lướt lên/xuống. Hoa ly, thiên nga trôi theo cuộn (parallax), cánh hoa rơi nhẹ. Album: ảnh zoom ra vào chậm, cứ khoảng 3,6 giây hai ảnh cùng chiều lật đổi chỗ (chỉ chạy khi album đang trên màn hình; chỉnh nhịp ở `SHUFFLE_EVERY` trong `js/gallery.js`). Code ở `js/scroll-effects.js`; muốn đổi kiểu hiện của một khối thì sửa thuộc tính `data-anim` trong `index.html` (`rise`, `left`, `right`, `zoom`, `flip`, `unfold`, `pop`).
+Khi cuộn: mỗi phần có kiểu hiện riêng (trượt trái/phải, phóng to, thẻ ngày lật, lá thư mở như giấy gấp, lịch bật từng ngày) và **chạy lại theo hướng cuộn** mỗi lần lướt lên/xuống. Hoa ly, thiên nga trôi theo cuộn (parallax), cánh hoa rơi nhẹ. Album: ảnh zoom ra vào chậm, cứ khoảng 3,6 giây hai ảnh cùng chiều lật đổi chỗ (chỉ chạy khi album đang trên màn hình; chỉnh nhịp ở `SHUFFLE_EVERY` trong `js/gallery.js`). Khung ảnh viền satin hồng, chỉ đôi, hoa và ngọc trai ở góc, vệt sáng lướt qua, rê chuột thì ảnh nhấc lên (CSS `.gallery-item` trong `css/style.css`). Code ở `js/scroll-effects.js`; muốn đổi kiểu hiện của một khối thì sửa thuộc tính `data-anim` trong `index.html` (`rise`, `left`, `right`, `zoom`, `flip`, `unfold`, `pop`).
 
 Viết bằng HTML/CSS/JS thuần, không cần build.
 
