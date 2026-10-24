@@ -1,6 +1,6 @@
-// Album ảnh + xem ảnh lớn. Ảnh ngang tự chiếm trọn hàng.
+// Album ảnh + xem ảnh lớn. Mọi ảnh cùng một khung (cắt vừa khung bằng CSS) để lưới luôn đều.
 // Ảnh chỉ bắt đầu tải khi khách cuộn còn cách album ~1200px, nên bố cục đã ổn định trước khi nhìn thấy.
-// Khi album đang trên màn hình: ảnh zoom ra vào chậm (CSS) và cứ vài giây hai ảnh cùng chiều lật đổi chỗ.
+// Khi album đang trên màn hình: ảnh zoom ra vào chậm (CSS) và cứ vài giây hai ảnh lật đổi chỗ.
 
 const grid = document.getElementById("gallery-grid");
 const dialog = document.getElementById("lightbox");
@@ -25,28 +25,15 @@ function open(index) {
   else window.open(images[index], "_blank", "noopener");
 }
 
-// Số ảnh dọc lẻ thì ảnh dọc cuối được cho rộng hết hàng (chỉ áp dụng trên mobile qua CSS).
-// Duyệt cả ảnh ngang để gỡ nhãn cũ: ảnh tải xong muộn có thể bị tính là ảnh dọc trước khi biết nó nằm ngang.
-function arrange() {
-  const tall = [...grid.children].filter((item) => !item.classList.contains("is-wide"));
-  const last = tall.length % 2 === 1 ? tall[tall.length - 1] : null;
-  for (const item of grid.children) item.classList.toggle("is-feature", item === last);
-}
-
 const ready = (tile) => {
   const img = tile.querySelector("img");
   return img.complete && img.naturalWidth > 0;
 };
 
-// Chọn ngẫu nhiên hai ảnh cùng chiều (ngang–ngang hoặc dọc–dọc) để khung không bị méo.
+// Chọn ngẫu nhiên hai ảnh đã tải xong (khung nào cũng như nhau nên đổi chỗ không bị méo).
 function pickPair() {
-  const tiles = [...grid.querySelectorAll(".gallery-item")].filter(ready);
-  const groups = [
-    tiles.filter((tile) => tile.classList.contains("is-wide")),
-    tiles.filter((tile) => !tile.classList.contains("is-wide"))
-  ].filter((group) => group.length >= 2);
-  if (!groups.length) return null;
-  const group = groups[Math.floor(Math.random() * groups.length)];
+  const group = [...grid.querySelectorAll(".gallery-item")].filter(ready);
+  if (group.length < 2) return null;
   const first = Math.floor(Math.random() * group.length);
   let second = Math.floor(Math.random() * (group.length - 1));
   if (second >= first) second += 1;
@@ -112,11 +99,7 @@ export function renderGallery(list) {
     img.dataset.src = src;
     img.alt = "";
     img.decoding = "async";
-    img.addEventListener("load", () => {
-      button.classList.toggle("is-wide", img.naturalWidth > img.naturalHeight * 1.15);
-      arrange();
-    }, { once: true });
-    img.addEventListener("error", () => { button.remove(); arrange(); }, { once: true });
+    img.addEventListener("error", () => button.remove(), { once: true });
     flip.append(img);
     button.append(flip);
     button.addEventListener("click", () => open(Number(button.dataset.index)));
