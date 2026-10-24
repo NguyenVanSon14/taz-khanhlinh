@@ -5,14 +5,14 @@
       <feDisplacementMap in="SourceGraphic" in2="noise" scale="2.5" xChannelSelector="R" yChannelSelector="G"/>
     </filter>
   </defs>
-  <g filter="url(#wc)" stroke="#D79AA5" stroke-width="1.3" stroke-linejoin="round">
-    <path d="M96 58C86 80 70 105 56 134L72 128L80 138C88 108 98 82 104 60Z" fill="#E2A8B3"/>
-    <path d="M104 58C114 80 130 105 144 134L128 128L120 138C112 108 102 82 96 60Z" fill="#E9B9C0"/>
-    <path d="M100 52C70 20 22 10 18 40C14 70 62 72 100 52Z" fill="#E9B9C0"/>
-    <path d="M100 52C130 20 178 10 182 40C186 70 138 72 100 52Z" fill="#E9B9C0"/>
-    <path d="M100 52C78 36 46 30 36 42C46 52 72 56 100 52Z" fill="#DFA4AF" stroke="none" opacity="0.7"/>
-    <path d="M100 52C122 36 154 30 164 42C154 52 128 56 100 52Z" fill="#DFA4AF" stroke="none" opacity="0.7"/>
-    <rect x="88" y="39" width="24" height="27" rx="9" fill="#E2A8B3"/>
+  <g filter="url(#wc)" stroke="#D47A93" stroke-width="1.3" stroke-linejoin="round">
+    <path d="M96 58C86 80 70 105 56 134L72 128L80 138C88 108 98 82 104 60Z" fill="#E897AB"/>
+    <path d="M104 58C114 80 130 105 144 134L128 128L120 138C112 108 102 82 96 60Z" fill="#F0A9BA"/>
+    <path d="M100 52C70 20 22 10 18 40C14 70 62 72 100 52Z" fill="#F0A9BA"/>
+    <path d="M100 52C130 20 178 10 182 40C186 70 138 72 100 52Z" fill="#F0A9BA"/>
+    <path d="M100 52C78 36 46 30 36 42C46 52 72 56 100 52Z" fill="#E48DA4" stroke="none" opacity="0.7"/>
+    <path d="M100 52C122 36 154 30 164 42C154 52 128 56 100 52Z" fill="#E48DA4" stroke="none" opacity="0.7"/>
+    <rect x="88" y="39" width="24" height="27" rx="9" fill="#E897AB"/>
   </g>
   <g fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" opacity="0.55">
     <path d="M30 34C40 22 58 24 70 32"/>

@@ -38,6 +38,7 @@ Viết bằng HTML/CSS/JS thuần, không cần build.
 | `message` | Nội dung lá thư "Đôi lời gửi bạn". Dùng `\n\n` để tách đoạn. | Ẩn cả phần thư |
 | `siteUrl` | Link chính thức của thiệp (trang admin dùng làm gốc khi tạo link) | – |
 | `coverImage`, `invitationImage`, `closingImage` | Ảnh hero, ảnh lời mời, ảnh cuối | Giữ ảnh mặc định trong HTML |
+| `coverImageFocus`, `invitationImageFocus`, `closingImageFocus` | Điểm lấy nét khi ảnh bị cắt vừa khung, dạng `"ngang% dọc%"`. Ví dụ `"50% 10%"` là giữa, sát phía trên. Ảnh bị mất đầu thì giảm số dọc, bị lệch người thì chỉnh số ngang | Lấy nét `50% 22%` |
 | `galleryImages` | Danh sách ảnh album (tối đa 12) | Ẩn album |
 | `audioUrl` | File nhạc trong `assets/audio/` | Ẩn nút nhạc |
 

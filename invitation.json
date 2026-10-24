@@ -11,8 +11,11 @@
   "message": "Cảm ơn bạn đã luôn ở bên mình suốt những năm tháng giảng đường — những lời động viên, những lần hỏi han và cả những tiếng cười giản dị.\n\nNgày tốt nghiệp là cột mốc mình đã mong chờ rất lâu, và mình muốn được chia sẻ niềm vui ấy cùng những người thân thương nhất.\n\nSự hiện diện của bạn sẽ là món quà ý nghĩa nhất đối với mình. Hẹn gặp bạn vào ngày 03 tháng 11 nhé!",
   "siteUrl": "https://taz-khanhlinh.pages.dev/khanhlinh",
   "coverImage": "assets/images/graduate-diploma-portrait.jpg",
+  "coverImageFocus": "50% 12%",
   "invitationImage": "assets/images/graduate-hallway-glance.jpg",
+  "invitationImageFocus": "56% 40%",
   "closingImage": "assets/images/graduate-gown-bouquet.jpg",
+  "closingImageFocus": "50% 4%",
   "galleryImages": [
     "assets/images/graduate-staircase-window.jpg",
     "assets/images/graduate-diploma-portrait.jpg",

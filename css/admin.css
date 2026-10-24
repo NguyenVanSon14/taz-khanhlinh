@@ -1,10 +1,10 @@
 /* Giao diện trang quản trị (chỉ dùng cho admin.html) */
 :root {
-  --bg: #F4E6E1;
-  --panel: #FBF6F1;
-  --line: #E4D3C4;
-  --ink: #8B4A57;
-  --ink-strong: #5E2E3A;
+  --bg: #F8DCE3;
+  --panel: #FFF7F8;
+  --line: #F0D6DA;
+  --ink: #9B3F5C;
+  --ink-strong: #74304A;
   --danger: #9B2C3C;
   --font: "Playfair Display", Georgia, serif;
 }

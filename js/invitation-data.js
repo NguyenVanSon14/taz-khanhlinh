@@ -44,6 +44,12 @@ export function validDate(value) {
 
 export const validTime = (value) => (typeof value === "string" && /^([01]\d|2[0-3]):[0-5]\d$/.test(value) ? value : "");
 
+// Điểm lấy nét của ảnh: "ngang% dọc%", ví dụ "50% 10%" (0% = sát trái/trên, 100% = sát phải/dưới).
+export function validFocus(value) {
+  const match = typeof value === "string" && value.trim().match(/^(\d{1,3})% (\d{1,3})%$/);
+  return match && Number(match[1]) <= 100 && Number(match[2]) <= 100 ? `${match[1]}% ${match[2]}%` : "";
+}
+
 export function normalizeInvitation(raw) {
   const source = raw && typeof raw === "object" && !Array.isArray(raw) ? raw : {};
   const data = {};
@@ -53,7 +59,10 @@ export function normalizeInvitation(raw) {
   data.mapUrl = safeUrl(source.mapUrl, { httpsOnly: true });
   data.siteUrl = safeUrl(source.siteUrl, { httpsOnly: true });
   data.audioUrl = safeUrl(source.audioUrl);
-  for (const key of IMAGE_FIELDS) data[key] = safeUrl(source[key]);
+  for (const key of IMAGE_FIELDS) {
+    data[key] = safeUrl(source[key]);
+    data[`${key}Focus`] = validFocus(source[`${key}Focus`]);
+  }
   data.galleryImages = (Array.isArray(source.galleryImages) ? source.galleryImages : [])
     .map((item) => safeUrl(item))
     .filter(Boolean)

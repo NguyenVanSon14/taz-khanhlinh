@@ -2,17 +2,17 @@
    ĐỔI MÀU / FONT: chỉ sửa trong :root bên dưới.
    ========================================================== */
 :root {
-  --bg: #F4E6E1;            /* nền hồng phấn */
-  --bg-band: #F9EEEA;       /* nền dải section xen kẽ */
-  --pattern: #D9B8AE;       /* họa tiết hoa */
-  --accent: #E9B9C0;        /* nơ, điểm nhấn */
-  --accent-deep: #D79AA5;   /* viền nơ, nét đậm */
-  --pearl: #E4D3C4;         /* khung ngọc trai */
-  --ivory: #FBF6F1;         /* giấy ngà */
-  --ink: #8B4A57;           /* chữ chính hồng đất (tương phản 5.2:1 trên nền) */
-  --ink-strong: #6B3442;    /* chữ thân bài, nhỏ */
-  --line: rgba(139, 74, 87, 0.2);
-  --shadow: 0 18px 40px -24px rgba(107, 52, 66, 0.45);
+  --bg: #F8DCE3;            /* nền hồng phấn */
+  --bg-band: #FCEAEE;       /* nền dải section xen kẽ */
+  --pattern: #E7A9B9;       /* họa tiết hoa */
+  --accent: #F0A9BA;        /* nơ, điểm nhấn */
+  --accent-deep: #D47A93;   /* viền nơ, nét đậm */
+  --pearl: #F0D6DA;         /* khung ngọc trai */
+  --ivory: #FFF7F8;         /* giấy trắng hồng */
+  --ink: #9B3F5C;           /* chữ chính hồng ruby (tương phản 5:1 trên nền) */
+  --ink-strong: #74304A;    /* chữ thân bài, nhỏ */
+  --line: rgba(155, 63, 92, 0.22);
+  --shadow: 0 18px 40px -24px rgba(116, 48, 74, 0.45);
 
   --font-serif: "Playfair Display", Georgia, "Times New Roman", serif;
   --font-script: "Dancing Script", "Segoe Script", cursive;
@@ -115,7 +115,7 @@ button, input, textarea { font: inherit; color: inherit; }
   padding: 32px var(--gutter);
   overflow: hidden;
   background:
-    radial-gradient(circle at 50% 38%, rgba(251, 246, 241, 0.95), rgba(251, 246, 241, 0) 62%),
+    radial-gradient(circle at 50% 38%, color-mix(in srgb, var(--ivory) 95%, transparent), color-mix(in srgb, var(--ivory) 0%, transparent) 62%),
     var(--bg) url("../assets/decor/pattern.svg") repeat;
   background-size: auto, 140px;
   text-align: center;
@@ -129,7 +129,7 @@ button, input, textarea { font: inherit; color: inherit; }
   padding: 34px 22px 30px;
   border: 1px solid var(--pearl);
   border-radius: 180px 180px 24px 24px;
-  background: rgba(251, 246, 241, 0.88);
+  background: color-mix(in srgb, var(--ivory) 88%, transparent);
   box-shadow: var(--shadow);
 }
 .cover-title { margin-top: 10px; color: var(--ink); font-size: clamp(2.1rem, 10vw, 2.8rem); font-weight: 700; line-height: 1.1; }
@@ -147,9 +147,9 @@ button, input, textarea { font: inherit; color: inherit; }
 }
 .ribbon-half {
   flex: 1;
-  background: linear-gradient(180deg, #F1CBD1, var(--accent) 45%, #DFA4AF);
+  background: linear-gradient(180deg, color-mix(in srgb, var(--accent) 55%, white), var(--accent) 45%, var(--accent-deep));
   border-block: 1px solid var(--accent-deep);
-  box-shadow: 0 6px 14px -8px rgba(107, 52, 66, 0.5);
+  box-shadow: 0 6px 14px -8px rgba(116, 48, 74, 0.5);
   transition: transform 0.9s cubic-bezier(0.6, 0, 0.3, 1);
 }
 .open-button {
@@ -160,7 +160,7 @@ button, input, textarea { font: inherit; color: inherit; }
   animation: bow-breathe 2.6s ease-in-out infinite;
 }
 .open-button:focus-visible { outline: 2px dashed var(--accent-deep); outline-offset: 2px; }
-.cover-bow { width: 100%; height: 100%; overflow: visible; filter: drop-shadow(0 8px 10px rgba(107, 52, 66, 0.22)); }
+.cover-bow { width: 100%; height: 100%; overflow: visible; filter: drop-shadow(0 8px 10px rgba(116, 48, 74, 0.22)); }
 .cover-bow .bow-loop, .cover-bow .bow-tail, .cover-bow .bow-knot {
   transform-box: fill-box;
   transition: transform 0.8s cubic-bezier(0.5, 0, 0.3, 1), opacity 0.6s ease;
@@ -191,7 +191,7 @@ body.is-leaving .cover { animation: cover-away 0.7s ease forwards; }
   display: grid; justify-items: center; gap: 6px;
   width: min(86vw, 340px); padding: 40px 24px 30px;
   border: 1px solid var(--pearl); border-radius: 28px;
-  background: var(--ivory); box-shadow: 0 30px 60px -28px rgba(107, 52, 66, 0.55);
+  background: var(--ivory); box-shadow: 0 30px 60px -28px rgba(116, 48, 74, 0.55);
   text-align: center;
   opacity: 0; visibility: hidden;
   transform: translate(-50%, -50%) translateY(18vh) scale(0.15) rotate(-8deg);
@@ -226,12 +226,12 @@ body.is-revealing .name-card {
 .burst-petal {
   width: 15px; height: 23px;
   border-radius: 80% 0 80% 0;
-  background: linear-gradient(135deg, #FDF3F2, var(--accent) 70%, var(--accent-deep));
+  background: linear-gradient(135deg, var(--ivory), var(--accent) 70%, var(--accent-deep));
 }
 .burst-pearl {
   width: 10px; height: 10px; border-radius: 50%;
   background: radial-gradient(circle at 35% 35%, #FFFFFF, var(--ivory) 40%, var(--pearl));
-  box-shadow: 0 1px 2px rgba(107, 52, 66, 0.25);
+  box-shadow: 0 1px 2px rgba(116, 48, 74, 0.25);
 }
 
 @keyframes bow-breathe { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.05); } }
@@ -247,8 +247,9 @@ body.is-revealing .name-card {
   overflow: hidden;
   text-align: center;
 }
+/* Hoa ly nằm sau khung ảnh (z-index 0 < 1) để không che mặt người trong ảnh */
 .hero-lily {
-  position: absolute; right: -60px; top: -30px; width: 190px;
+  position: absolute; z-index: 0; right: -60px; top: -30px; width: 190px;
   transform: rotate(200deg); opacity: 0.9; pointer-events: none;
 }
 .hero-text { position: relative; display: grid; justify-items: center; gap: 10px; }
@@ -262,7 +263,7 @@ body.is-revealing .name-card {
   color: var(--ink); font-size: 1.15rem; letter-spacing: 0.22em;
 }
 .scroll-cue { margin-top: 10px; color: var(--ink); font-size: 0.95rem; font-weight: 600; text-decoration: none; }
-.hero-portrait { position: relative; width: min(78vw, 340px); margin: 0; order: -1; }
+.hero-portrait { position: relative; z-index: 1; width: min(78vw, 340px); margin: 0; order: -1; }
 .hero-bow { position: absolute; z-index: 2; left: 50%; top: -30px; width: 110px; transform: translateX(-50%); }
 .hero-swan { position: absolute; z-index: 2; right: -34px; bottom: -22px; width: 150px; }
 
@@ -314,7 +315,7 @@ body.is-open .hero-text > :nth-child(n + 4) { animation-delay: 0.36s; }
 /* Dòng kẻ vẽ ngay trên thân thư, mỗi dòng chữ cao 32px nằm trên một vạch */
 .letter-body {
   margin-top: 12px; line-height: 32px; white-space: pre-line; overflow-wrap: anywhere;
-  background: repeating-linear-gradient(180deg, transparent 0 31px, rgba(217, 184, 174, 0.45) 31px 32px);
+  background: repeating-linear-gradient(180deg, transparent 0 31px, color-mix(in srgb, var(--pattern) 50%, transparent) 31px 32px);
 }
 .letter-sign { margin-top: 24px; text-align: right; font-style: italic; }
 .letter-name {
@@ -356,7 +357,7 @@ body.is-open .hero-text > :nth-child(n + 4) { animation-delay: 0.36s; }
   width: min(100%, 380px); margin: 22px auto 0;
 }
 .countdown.is-days-only { grid-template-columns: 1fr; width: min(100%, 180px); }
-.countdown p { padding: 12px 4px; border: 1px solid var(--pearl); border-radius: 16px; background: rgba(251, 246, 241, 0.75); }
+.countdown p { padding: 12px 4px; border: 1px solid var(--pearl); border-radius: 16px; background: color-mix(in srgb, var(--ivory) 75%, transparent); }
 .countdown b { display: block; color: var(--ink); font-size: 1.7rem; line-height: 1.2; font-variant-numeric: tabular-nums; }
 .countdown span { font-size: 0.8rem; }
 .countdown-note { margin-top: 14px; font-style: italic; }
@@ -397,7 +398,7 @@ body.is-open .hero-text > :nth-child(n + 4) { animation-delay: 0.36s; }
 .lightbox-close, .lightbox-nav {
   position: absolute; display: grid; place-items: center;
   width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%;
-  background: rgba(251, 246, 241, 0.92); color: var(--ink);
+  background: color-mix(in srgb, var(--ivory) 92%, transparent); color: var(--ink);
   font-size: 1.8rem; line-height: 1; cursor: pointer;
 }
 .lightbox-close { top: 10px; right: 10px; }
@@ -461,7 +462,7 @@ body.is-open .hero-text > :nth-child(n + 4) { animation-delay: 0.36s; }
   display: inline-flex; align-items: center; gap: 8px;
   min-height: 44px; padding: 8px 16px 8px 12px;
   border: 1px solid var(--pearl); border-radius: 999px;
-  background: rgba(251, 246, 241, 0.94); color: var(--ink);
+  background: color-mix(in srgb, var(--ivory) 94%, transparent); color: var(--ink);
   font-size: 0.9rem; font-weight: 600; cursor: pointer;
   box-shadow: var(--shadow);
 }

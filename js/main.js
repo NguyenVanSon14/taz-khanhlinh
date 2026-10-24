@@ -17,6 +17,8 @@ function renderFields(data) {
   for (const img of document.querySelectorAll("[data-image]")) {
     const src = data[img.dataset.image];
     if (src) img.src = src;
+    const focus = data[`${img.dataset.image}Focus`];
+    if (focus) img.style.objectPosition = focus;
   }
 }
 
