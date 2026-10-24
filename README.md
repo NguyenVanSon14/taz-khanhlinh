@@ -77,49 +77,41 @@ Server này không chạy rewrite `/khanhlinh`, nên khi chạy trên máy hãy 
 
 Làm theo **FIREBASE.md**. Chưa cấu hình thì thiệp vẫn chạy, chỉ phần lời chúc tạm khóa.
 
-## Deploy (GitHub → Cloudflare Pages)
+## Deploy (Cloudflare Pages, đưa lên trực tiếp từ máy)
 
 Link gửi khách: **`https://taz-khanhlinh.pages.dev/khanhlinh`**. Link này đã được dùng trong `og:url`, `og:image`, `canonical` (`index.html`) và `siteUrl` (`invitation.json`).
 
-- Code nằm ở repo GitHub riêng (Private): `NguyenVanSon14/taz-khanhlinh`.
-- Cloudflare **Pages** nối với repo, mỗi lần đẩy code lên nhánh `main` là tự deploy lại.
-- Dùng **Pages** chứ không dùng Workers, vì link Workers luôn kèm tên tài khoản (`….be-nguyenvanson.workers.dev`).
+- Code lưu ở repo GitHub riêng (Private): `NguyenVanSon14/taz-khanhlinh`. **GitHub chỉ để lưu code**, đẩy lên GitHub không làm thiệp trên mạng thay đổi.
+- Thiệp chạy trên Cloudflare **Pages** (project `taz-khanhlinh`, kiểu *Direct Upload*), đưa lên bằng lệnh `wrangler pages deploy`.
+- Dùng **Pages** chứ không dùng Workers, vì link Workers luôn kèm tên tài khoản (`….be-nguyenvanson.workers.dev`). Giao diện mới của Cloudflare và lệnh `wrangler pages project create` hay tự chuyển sang Workers; project này đã được tạo đúng kiểu Pages nên các lần deploy sau không bị chuyển nữa.
 
 Cấu hình sẵn trong thư mục:
 
-- `_redirects`: `/khanhlinh` mở `index.html`; `/khanhlinh/…` trỏ về đúng CSS/JS/ảnh.
+- `_redirects`: `/khanhlinh` mở trang thiệp (rewrite về `/`, không dùng `/index.html` vì Pages sẽ đổi hướng mất đường dẫn); `/khanhlinh/…` trỏ về đúng CSS/JS/ảnh.
 - `_headers`: gắn `noindex` cho trang admin, tắt cache `invitation.json` để sửa nội dung có hiệu lực ngay, và đặt cache cho ảnh share.
 - `.gitignore`: không đẩy file video `.mp4` gốc. Cloudflare Pages không nhận file lớn hơn 25 MB; thiệp chỉ dùng file `.m4a` đã tách sẵn.
 
-### Lần đầu: nối Cloudflare Pages với GitHub (làm 1 lần)
+### Cập nhật thiệp sau khi sửa nội dung, ảnh, nhạc
 
-1. Vào <https://dash.cloudflare.com> → **Workers & Pages** → **Create** → chọn tab **Pages** → **Connect to Git**.
-2. Lần đầu dùng, Cloudflare sẽ xin quyền truy cập GitHub. Chọn **Only select repositories** → chọn `taz-khanhlinh` → **Install & Authorize**.
-3. Chọn repo `taz-khanhlinh` → **Begin setup**, rồi điền:
-   - *Project name*: **taz-khanhlinh**. Tên này quyết định link `taz-khanhlinh.pages.dev`.
-   - *Production branch*: `main`.
-   - *Framework preset*: **None**.
-   - *Build command*: **để trống**.
-   - *Build output directory*: **`/`**.
-4. Bấm **Save and Deploy**. Khoảng 1 phút là xong.
-5. Mở <https://taz-khanhlinh.pages.dev/khanhlinh> để kiểm tra.
-
-### Các lần sau (đã sửa nội dung, ảnh, nhạc)
+Chỉ đưa lên các file của trang (không đưa README, FIREBASE.md, rules, file `.mp4` gốc). Chạy trong PowerShell ở thư mục thiệp:
 
 ```powershell
-git add -A
-git commit -m "Cập nhật thiệp"
-git push
+$out = Join-Path $env:TEMP "taz-khanhlinh-dist"
+Remove-Item $out -Recurse -Force -ErrorAction SilentlyContinue
+git ls-files | Where-Object { $_ -notmatch '^(\.gitignore|README\.md|FIREBASE\.md|database\.rules\.json)$' } | ForEach-Object {
+  New-Item -ItemType Directory -Force (Split-Path "$out\$_") | Out-Null; Copy-Item $_ "$out\$_"
+}
+npx wrangler pages deploy $out --project-name taz-khanhlinh --branch main --commit-dirty=true
 ```
 
-Cloudflare tự deploy lại sau khoảng 1 phút.
+Lần đầu trên máy mới thì chạy `npx wrangler login` trước (trình duyệt mở ra, bấm **Allow**). Lệnh chỉ lấy các file đã `git add`, nên nhớ commit file mới trước khi deploy.
 
 ### Sau khi deploy
 
-1. Mở <https://taz-khanhlinh.pages.dev/admin.html>, tạo link cho từng khách rồi gửi đi.
+1. Mở <https://taz-khanhlinh.pages.dev/admin>, tạo link cho từng khách rồi gửi đi.
 2. Dán link thiệp vào <https://developers.facebook.com/tools/debug/> và bấm **Scrape Again** để Messenger hiện ảnh share mới.
 
-**Nếu tên `taz-khanhlinh` bị trùng** và Cloudflare đặt tên khác (ví dụ `taz-khanhlinh-abc.pages.dev`), phải sửa link ở cả 2 chỗ, `index.html` (các thẻ meta) và `invitation.json` (`siteUrl`), rồi đẩy lại.
+**Nếu đổi tên project** (link `….pages.dev` khác), phải sửa link ở cả 2 chỗ, `index.html` (các thẻ meta) và `invitation.json` (`siteUrl`), rồi deploy lại.
 
 **Lưu ý:** Pages đưa lên mọi file có trong repo, nên README, FIREBASE.md và `database.rules.json` cũng xem được qua link. Các file này không chứa mật khẩu hay khóa bí mật, nên không ảnh hưởng an toàn.
 

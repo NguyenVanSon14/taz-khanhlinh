@@ -1,3 +1,3 @@
-/khanhlinh /index.html 200
-/khanhlinh/ /index.html 200
+/khanhlinh / 200
+/khanhlinh/ / 200
 /khanhlinh/* /:splat 200
