@@ -26,9 +26,11 @@ function open(index) {
 }
 
 // Số ảnh dọc lẻ thì ảnh dọc cuối được cho rộng hết hàng (chỉ áp dụng trên mobile qua CSS).
+// Duyệt cả ảnh ngang để gỡ nhãn cũ: ảnh tải xong muộn có thể bị tính là ảnh dọc trước khi biết nó nằm ngang.
 function arrange() {
   const tall = [...grid.children].filter((item) => !item.classList.contains("is-wide"));
-  tall.forEach((item, index) => item.classList.toggle("is-feature", tall.length % 2 === 1 && index === tall.length - 1));
+  const last = tall.length % 2 === 1 ? tall[tall.length - 1] : null;
+  for (const item of grid.children) item.classList.toggle("is-feature", item === last);
 }
 
 const ready = (tile) => {

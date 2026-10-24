@@ -42,6 +42,7 @@ Viết bằng HTML/CSS/JS thuần, không cần build.
 | `coverImage`, `invitationImage`, `closingImage` | Ảnh hero, ảnh lời mời, ảnh cuối | Giữ ảnh mặc định trong HTML |
 | `coverImageFocus`, `invitationImageFocus`, `closingImageFocus` | Điểm lấy nét khi ảnh bị cắt vừa khung, dạng `"ngang% dọc%"`. Ví dụ `"50% 10%"` là giữa, sát phía trên. Ảnh bị mất đầu thì giảm số dọc, bị lệch người thì chỉnh số ngang | Lấy nét `50% 22%` |
 | `galleryImages` | Danh sách ảnh album (tối đa 12) | Ẩn album |
+| `galleryBackground`, `galleryBackgroundFocus` | Ảnh nền riêng của phần Khoảnh khắc (đứng yên khi cuộn, phủ hồng nhẹ) và điểm lấy nét | Giữ ảnh mặc định trong HTML |
 | `audioUrl` | File nhạc trong `assets/audio/` | Ẩn nút nhạc |
 
 Ảnh và nhạc đặt vào `assets/images/` hoặc `assets/audio/`, rồi ghi đường dẫn vào `invitation.json`.
