@@ -1,11 +1,17 @@
 // Album ảnh + xem ảnh lớn. Ảnh ngang tự chiếm trọn hàng.
 // Ảnh chỉ bắt đầu tải khi khách cuộn còn cách album ~1200px, nên bố cục đã ổn định trước khi nhìn thấy.
+// Khi album đang trên màn hình: ảnh zoom ra vào chậm (CSS) và cứ vài giây hai ảnh cùng chiều lật đổi chỗ.
 
 const grid = document.getElementById("gallery-grid");
 const dialog = document.getElementById("lightbox");
 const dialogImage = document.getElementById("lightbox-image");
 let images = [];
 let current = 0;
+let shuffleTimer;
+
+const SHUFFLE_EVERY = 3600;
+const FLIP_HALF = 380;
+const reducedMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 function show(index) {
   current = (index + images.length) % images.length;
@@ -23,6 +29,59 @@ function open(index) {
 function arrange() {
   const tall = [...grid.children].filter((item) => !item.classList.contains("is-wide"));
   tall.forEach((item, index) => item.classList.toggle("is-feature", tall.length % 2 === 1 && index === tall.length - 1));
+}
+
+const ready = (tile) => {
+  const img = tile.querySelector("img");
+  return img.complete && img.naturalWidth > 0;
+};
+
+// Chọn ngẫu nhiên hai ảnh cùng chiều (ngang–ngang hoặc dọc–dọc) để khung không bị méo.
+function pickPair() {
+  const tiles = [...grid.querySelectorAll(".gallery-item")].filter(ready);
+  const groups = [
+    tiles.filter((tile) => tile.classList.contains("is-wide")),
+    tiles.filter((tile) => !tile.classList.contains("is-wide"))
+  ].filter((group) => group.length >= 2);
+  if (!groups.length) return null;
+  const group = groups[Math.floor(Math.random() * groups.length)];
+  const first = Math.floor(Math.random() * group.length);
+  let second = Math.floor(Math.random() * (group.length - 1));
+  if (second >= first) second += 1;
+  return [group[first], group[second]];
+}
+
+function setIndex(tile, index) {
+  tile.dataset.index = String(index);
+  tile.setAttribute("aria-label", `Xem ảnh ${index + 1} cỡ lớn`);
+}
+
+// Lật nửa vòng, đổi ảnh ở giữa chừng (lúc ảnh đang nghiêng 90°), rồi lật về.
+function swapTiles() {
+  if (dialog.open || document.hidden) return;
+  const pair = pickPair();
+  if (!pair) return;
+  pair.forEach((tile) => tile.classList.add("is-flipping"));
+  window.setTimeout(() => {
+    const [a, b] = pair;
+    const imgA = a.querySelector("img");
+    const imgB = b.querySelector("img");
+    [imgA.src, imgB.src] = [imgB.src, imgA.src];
+    const indexA = Number(a.dataset.index);
+    setIndex(a, Number(b.dataset.index));
+    setIndex(b, indexA);
+    pair.forEach((tile) => tile.classList.remove("is-flipping"));
+  }, FLIP_HALF);
+}
+
+// Chỉ chạy chuyển động khi album đang hiện trên màn hình để tiết kiệm pin.
+function watchVisibility() {
+  if (reducedMotion() || !("IntersectionObserver" in window)) return;
+  new IntersectionObserver(([entry]) => {
+    grid.classList.toggle("is-live", entry.isIntersecting);
+    window.clearInterval(shuffleTimer);
+    if (entry.isIntersecting) shuffleTimer = window.setInterval(swapTiles, SHUFFLE_EVERY);
+  }, { threshold: 0.2 }).observe(grid);
 }
 
 function loadImages() {
@@ -43,7 +102,10 @@ export function renderGallery(list) {
     // Ảnh trong album xuất hiện xen kẽ: từ trái, phóng to, từ phải
     button.dataset.anim = ["left", "zoom", "right"][index % 3];
     button.style.setProperty("--delay", `${(index % 3) * 90}ms`);
-    button.setAttribute("aria-label", `Xem ảnh ${index + 1} cỡ lớn`);
+    setIndex(button, index);
+    // Lớp lật riêng, để hiệu ứng lật không đè lên hiệu ứng xuất hiện (button) và zoom (img)
+    const flip = document.createElement("span");
+    flip.className = "gallery-flip";
     const img = document.createElement("img");
     img.dataset.src = src;
     img.alt = "";
@@ -53,8 +115,9 @@ export function renderGallery(list) {
       arrange();
     }, { once: true });
     img.addEventListener("error", () => { button.remove(); arrange(); }, { once: true });
-    button.append(img);
-    button.addEventListener("click", () => open(index));
+    flip.append(img);
+    button.append(flip);
+    button.addEventListener("click", () => open(Number(button.dataset.index)));
     grid.append(button);
   });
 
@@ -68,6 +131,7 @@ export function renderGallery(list) {
   } else {
     loadImages();
   }
+  watchVisibility();
 
   document.getElementById("lightbox-close").onclick = () => dialog.close();
   document.getElementById("lightbox-prev").onclick = () => show(current - 1);

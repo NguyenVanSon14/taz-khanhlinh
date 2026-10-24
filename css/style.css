@@ -385,8 +385,29 @@ body.is-open .hero-text > :nth-child(n + 4) { animation-delay: 0.36s; }
 .gallery-item.is-wide { grid-column: span 2; aspect-ratio: 3 / 2; }
 /* Ảnh dọc lẻ cuối cùng trên mobile: cho rộng hết hàng để không chừa ô trống */
 .gallery-item.is-feature { grid-column: span 2; aspect-ratio: 4 / 5; }
-.gallery-item img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s ease; }
-.gallery-item:hover img { transform: scale(1.04); }
+.gallery-flip { display: block; width: 100%; height: 100%; overflow: hidden; border-radius: 12px; }
+.gallery-item img { width: 100%; height: 100%; object-fit: cover; transition: filter 0.4s ease; }
+.gallery-item:hover img { filter: brightness(1.06) saturate(1.08); }
+
+/* Ảnh tự zoom ra vào chậm (Ken Burns), mỗi ô một hướng và lệch nhịp; chỉ chạy khi album trên màn hình */
+.gallery-item img { animation: kb-in 16s ease-in-out infinite alternate paused; }
+.gallery-item:nth-child(3n + 2) img { animation-name: kb-out; animation-duration: 18s; animation-delay: -5s; }
+.gallery-item:nth-child(3n) img { animation-name: kb-drift; animation-duration: 15s; animation-delay: -9s; }
+.gallery-grid.is-live .gallery-item img { animation-play-state: running; }
+@keyframes kb-in { from { transform: scale(1.02); } to { transform: scale(1.16) translate(-3%, -2%); } }
+@keyframes kb-out { from { transform: scale(1.16) translate(2%, 2%); } to { transform: scale(1.03) translate(-1%, -1%); } }
+@keyframes kb-drift { from { transform: scale(1.1) translate(-3%, 1%); } to { transform: scale(1.1) translate(3%, -1%); } }
+
+/* Hai ảnh lật đổi chỗ: xoay quanh trục dọc tới 90°, đổi ảnh, rồi xoay về */
+.gallery-grid { perspective: 1400px; }
+.js-ready .gallery-item[data-anim] {
+  transition:
+    opacity 0.9s ease var(--delay, 0s),
+    transform 1s cubic-bezier(0.2, 0.75, 0.2, 1) var(--delay, 0s),
+    filter 0.9s ease var(--delay, 0s),
+    rotate 0.38s ease-in-out 0s;
+}
+.gallery-item.is-flipping { rotate: y 90deg; }
 .gallery-swan { width: 140px; margin: 26px auto 0; }
 
 .lightbox {
@@ -605,5 +626,6 @@ img.rain-item { width: calc(22px * var(--size, 1)); height: calc(22px * var(--si
   .js-ready [data-anim] { opacity: 1; transform: none; filter: none; }
   .js-ready .date-card .cal-day, .js-ready .countdown p { opacity: 1; transform: none; }
   .petal-rain { display: none; }
+  .gallery-item img { animation: none; }
   [data-parallax] { translate: none; }
 }
