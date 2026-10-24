@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#F8DCE3">
+  <meta name="theme-color" content="#F6E1E6">
   <title>Thiệp mời Lễ Tốt Nghiệp · Phạm Thị Khánh Linh</title>
   <meta name="description" content="Trân trọng kính mời bạn đến dự lễ tốt nghiệp của Phạm Thị Khánh Linh lúc 08:00 ngày 03/11/2026 tại Trường Đại học Quy Nhơn.">
   <link rel="canonical" href="https://taz-khanhlinh.pages.dev/khanhlinh">
@@ -25,125 +25,140 @@
   <link rel="icon" href="assets/decor/bow.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@500;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Allison&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Great+Vibes&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
   <script src="js/main.js" type="module"></script>
   <noscript><style>.cover{display:none}body.is-locked{overflow:auto}[data-anim]{opacity:1;transform:none}</style></noscript>
 </head>
 <body class="is-locked">
-  <!-- Màn mở thiệp: một món quà buộc nơ, chạm vào nơ để tháo -->
+  <!-- Màn mở thiệp: phong bì hồng niêm con dấu sáp. Chạm con dấu → nắp mở → thiệp rút ra, ảnh polaroid trượt vào -->
   <section id="cover" class="cover" role="dialog" aria-modal="true" aria-labelledby="cover-title" aria-describedby="cover-hint">
-    <img class="cover-lily cover-lily-left" src="assets/decor/lily.svg" alt="" width="240" height="320">
-    <img class="cover-lily cover-lily-right" src="assets/decor/lily.svg" alt="" width="240" height="320">
-    <div class="cover-card">
-      <p class="eyebrow">Thiệp mời</p>
-      <h2 id="cover-title" class="cover-title">Lễ Tốt Nghiệp</h2>
-      <p class="cover-date" data-date="short">03 · 11 · 2026</p>
-      <p class="cover-to"><span>Kính gửi</span><strong class="guest-name" data-guest-name>Quý khách</strong></p>
+    <div class="cover-scene" aria-hidden="true">
+      <img class="scene-lily scene-lily-1" src="assets/decor/lily-bloom.svg" alt="" width="200" height="200">
+      <img class="scene-lily scene-lily-2" src="assets/decor/lily-bloom.svg" alt="" width="200" height="200">
+      <img class="scene-lily scene-lily-3" src="assets/decor/lily-bloom.svg" alt="" width="200" height="200">
+      <div class="scene-sparkles"></div>
     </div>
-    <div class="cover-tie">
-    <div class="cover-ribbon" aria-hidden="true"><span class="ribbon-half ribbon-left"></span><span class="ribbon-half ribbon-right"></span></div>
-    <button id="open-button" class="open-button" type="button" aria-describedby="cover-hint">
-      <svg class="cover-bow" viewBox="0 0 200 140" aria-hidden="true">
-        <g stroke="#D47A93" stroke-width="1.3" stroke-linejoin="round">
-          <path class="bow-tail bow-tail-left" d="M96 58C86 80 70 105 56 134L72 128L80 138C88 108 98 82 104 60Z" fill="#E897AB"/>
-          <path class="bow-tail bow-tail-right" d="M104 58C114 80 130 105 144 134L128 128L120 138C112 108 102 82 96 60Z" fill="#F0A9BA"/>
-          <g class="bow-loop bow-loop-left">
-            <path d="M100 52C70 20 22 10 18 40C14 70 62 72 100 52Z" fill="#F0A9BA"/>
-            <path d="M100 52C78 36 46 30 36 42C46 52 72 56 100 52Z" fill="#E48DA4" stroke="none" opacity="0.7"/>
-            <path d="M30 34C40 22 58 24 70 32" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" opacity="0.55"/>
-          </g>
-          <g class="bow-loop bow-loop-right">
-            <path d="M100 52C130 20 178 10 182 40C186 70 138 72 100 52Z" fill="#F0A9BA"/>
-            <path d="M100 52C122 36 154 30 164 42C154 52 128 56 100 52Z" fill="#E48DA4" stroke="none" opacity="0.7"/>
-            <path d="M170 34C160 22 142 24 130 32" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" opacity="0.55"/>
-          </g>
-          <rect class="bow-knot" x="88" y="39" width="24" height="27" rx="9" fill="#E897AB"/>
-        </g>
-      </svg>
-      <span class="visually-hidden">Mở thiệp</span>
-    </button>
-    </div>
-    <p id="cover-hint" class="cover-hint">Chạm vào chiếc nơ để mở thiệp</p>
 
-    <!-- Thẻ tên khách: bật ra sau khi hoa nổ -->
-    <div class="name-card" aria-live="polite">
-      <img class="name-card-bow" src="assets/decor/bow.svg" alt="" width="200" height="140">
-      <p class="eyebrow">Trân trọng kính mời</p>
-      <p class="name-card-guest" data-guest-name>Quý khách</p>
-      <span class="name-card-rule" aria-hidden="true"></span>
-      <p class="name-card-to">đến dự lễ tốt nghiệp của</p>
-      <p class="name-card-grad" data-field="graduateName" data-fallback="Tân cử nhân">Tân cử nhân</p>
-      <p class="name-card-date" data-date="short">03 · 11 · 2026</p>
+    <h2 id="cover-title" class="cover-title">
+      <span class="cover-title-script">Graduation</span>
+      <span class="cover-title-caps">Invitation</span>
+    </h2>
+
+    <div class="envelope">
+      <div class="env-back"></div>
+      <div class="env-letter" aria-live="polite">
+        <svg class="letter-clip" viewBox="0 0 40 96" aria-hidden="true"><path d="M26 30V14a8 8 0 0 0-16 0v58a12 12 0 0 0 24 0V22" fill="none" stroke-width="4" stroke-linecap="round"/></svg>
+        <div class="letter-paper">
+          <p class="letter-eyebrow">Thân mời</p>
+          <p class="letter-guest" data-guest-name>Quý khách</p>
+          <p class="letter-to">tới dự lễ tốt nghiệp của</p>
+          <p class="letter-grad" data-field="graduateName" data-fallback="Tân cử nhân">Tân cử nhân</p>
+          <p class="letter-date" data-date="short">03 · 11 · 2026</p>
+        </div>
+      </div>
+      <div class="env-pocket">
+        <p class="env-address"><span>Gửi</span> <strong data-guest-name>Quý khách</strong></p>
+      </div>
+      <div class="env-flap"></div>
+      <button id="open-button" class="wax-seal" type="button" aria-describedby="cover-hint">
+        <svg viewBox="0 0 100 100" aria-hidden="true"><use href="#lily-emboss"/></svg>
+        <span class="visually-hidden">Mở thiệp</span>
+      </button>
     </div>
+    <p id="cover-hint" class="cover-hint">Chạm vào con dấu để mở thiệp</p>
+
+    <figure class="cover-polaroid" aria-hidden="true">
+      <img data-image="polaroidImage" src="assets/images/graduate-stairs-bouquet.jpg" alt="" width="1065" height="1600">
+      <figcaption data-date="class">Class of 2026</figcaption>
+    </figure>
+    <img class="cover-bouquet" src="assets/decor/lily.svg" alt="" width="240" height="320" aria-hidden="true">
+    <div class="cover-pearls" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+    <p class="cover-continue" aria-hidden="true">Chạm để vào thiệp</p>
   </section>
 
   <div id="page" class="page">
     <a class="skip-link" href="#invitation">Đến lời mời</a>
 
+    <!-- Đầu thiệp: lời mời + bộ ảnh ghép -->
     <header id="top" class="hero">
-      <img class="hero-lily" data-parallax="0.35" src="assets/decor/lily.svg" alt="" width="240" height="320">
-      <div class="hero-text">
-        <p class="eyebrow">Graduation Day</p>
-        <h1 id="hero-title" class="hero-title" tabindex="-1">Lễ Tốt Nghiệp</h1>
-        <p class="hero-name script" data-field="graduateName" data-fallback="Tân cử nhân">Tân cử nhân</p>
-        <p class="hero-study" data-field="study" hidden></p>
-        <p class="hero-date"><span data-date="short">03 · 11 · 2026</span></p>
-        <a class="scroll-cue" href="#invitation">Xem lời mời <svg class="cue-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5"/></svg></a>
-      </div>
-      <figure class="hero-portrait">
-        <img class="hero-bow" src="assets/decor/bow.svg" alt="" width="200" height="140">
-        <div class="pearl-frame">
-          <img data-image="coverImage" src="assets/images/graduate-diploma-portrait.jpg" alt="Tân cử nhân trong lễ phục, cầm bằng tốt nghiệp" width="1065" height="1600" fetchpriority="high">
+      <h1 id="hero-title" class="hero-title" tabindex="-1">
+        <span class="hero-kicker">Trân trọng kính mời</span>
+        <span class="hero-guest" data-guest-name>Quý khách</span>
+        <span class="hero-line">tới dự lễ tốt nghiệp của mình!</span>
+      </h1>
+
+      <div class="collage">
+        <div class="collage-envelope" data-anim="rise">
+          <div class="ce-back"></div>
+          <figure class="ce-photo"><img data-image="coverImage" src="assets/images/graduate-diploma-portrait.jpg" alt="Tân cử nhân trong lễ phục, cầm bằng tốt nghiệp" width="1065" height="1600" fetchpriority="high"></figure>
+          <div class="ce-pocket"></div>
+          <span class="seal ce-seal" aria-hidden="true"><svg viewBox="0 0 100 100"><use href="#lily-emboss"/></svg></span>
         </div>
-        <img class="hero-swan" data-parallax="-0.2" src="assets/decor/swan.svg" alt="" width="220" height="170">
-      </figure>
+        <figure class="collage-polaroid" data-anim="left">
+          <img data-image="invitationImage" src="assets/images/graduate-hallway-glance.jpg" alt="Tân cử nhân ngoái nhìn ở hành lang" width="1600" height="1065">
+        </figure>
+        <div class="collage-name" data-anim="right">
+          <img class="collage-lily" src="assets/decor/lily.svg" alt="" width="240" height="320">
+          <div class="name-frame">
+            <p class="nf-caps">Tân cử nhân</p>
+            <p class="nf-script" data-field="shortName" data-fallback="Tân cử nhân">Khánh Linh</p>
+            <p class="nf-caps" data-date="class">Class of 2026</p>
+          </div>
+          <img class="collage-blossom" src="assets/decor/blossom.svg" alt="" width="40" height="40">
+        </div>
+        <div class="collage-date stamp" data-anim="pop">
+          <p class="cd-dm" data-date="dm">03.11</p>
+          <p class="cd-weekday" data-date="weekday">Thứ Ba</p>
+          <p class="cd-time" data-date="time">08:00</p>
+        </div>
+        <p class="collage-save" data-anim="left" aria-hidden="true">Save<br>the<br>Date</p>
+        <div class="collage-place" data-anim="right">
+          <p class="cp-script">Địa điểm</p>
+          <p class="cp-venue" data-field="venue" data-fallback="Sẽ báo sau">Trường Đại học Quy Nhơn</p>
+        </div>
+      </div>
+      <a class="scroll-cue" href="#invitation">Xem lời mời <svg class="cue-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5"/></svg></a>
     </header>
 
     <main>
-      <section id="invitation" class="invite section" aria-labelledby="guest-heading">
-        <div class="invite-inner">
-          <div class="invite-text" data-anim="left">
-            <p class="eyebrow">Trân trọng kính mời</p>
-            <h2 id="guest-heading" class="guest-name invite-guest" data-guest-name>Quý khách</h2>
-            <p class="invite-body">đến chung vui cùng <strong class="script-inline" data-field="graduateName" data-fallback="tân cử nhân">tân cử nhân</strong> trong ngày lễ tốt nghiệp — dấu mốc khép lại những năm tháng giảng đường và mở ra một hành trình mới.</p>
-            <p class="divider" aria-hidden="true"><img src="assets/decor/bow.svg" alt="" width="60" height="42" loading="lazy"></p>
-          </div>
-          <figure class="arch-photo" data-anim="right">
-            <img data-image="invitationImage" src="assets/images/graduate-hallway-glance.jpg" alt="Tân cử quay sau lưng" width="1600" height="1065" loading="lazy">
-          </figure>
+      <!-- Thông tin lễ -->
+      <section id="invitation" class="details section" aria-labelledby="guest-heading">
+        <div class="info-cols" data-anim="rise">
+          <div class="info-col"><p class="info-label">Ngành học</p><p class="info-value" data-field="major"></p></div>
+          <div class="info-col"><p class="info-label">Trường</p><p class="info-value" data-field="university"></p></div>
+        </div>
+        <p class="ornament" aria-hidden="true"></p>
+        <h2 id="guest-heading" class="details-title" data-anim="rise">Kính mời bạn tới dự lễ tốt nghiệp cùng mình</h2>
+        <div id="event" class="event-block" data-anim="flip">
+          <p id="event-weekday" class="ev-weekday">Thứ Ba</p>
+          <p class="ev-row"><span id="event-month" class="ev-side">Tháng 11</span><span id="event-day" class="ev-day">03</span><span id="event-year" class="ev-side">Năm 2026</span></p>
+          <p id="event-time" class="ev-time" hidden></p>
+        </div>
+        <div id="location" class="ev-place" data-anim="rise" hidden>
+          <p class="ev-at">Tổ chức tại</p>
+          <p class="ev-venue" data-field="venue" hidden></p>
+          <p class="ev-address" data-field="address" hidden></p>
+          <a id="map-link" class="button button-outline" target="_blank" rel="noopener noreferrer" hidden>Chỉ đường</a>
         </div>
       </section>
 
+      <!-- Đôi lời gửi bạn -->
       <section id="letter" class="letter section" aria-labelledby="letter-title" hidden>
-        <div class="container">
-          <div data-anim="rise">
-            <p class="eyebrow">A little letter</p>
-            <h2 id="letter-title" class="section-title">Đôi lời gửi bạn</h2>
-          </div>
-          <article class="letter-paper" data-anim="unfold">
-            <img class="letter-seal" src="assets/decor/bow.svg" alt="" width="200" height="140" loading="lazy">
-            <p class="letter-greeting">Gửi <span data-guest-name>Quý khách</span>,</p>
-            <p class="letter-body" data-field="message"></p>
-            <p class="letter-sign">Thương mến,</p>
-            <p class="letter-name" data-field="graduateName" data-fallback="Tân cử nhân">Tân cử nhân</p>
-            <img class="letter-lily" data-parallax="0.25" src="assets/decor/lily.svg" alt="" width="240" height="320" loading="lazy">
-          </article>
-        </div>
+        <h2 id="letter-title" class="script-title" data-anim="rise">Đôi lời gửi bạn</h2>
+        <article class="letter-card" data-anim="unfold">
+          <p class="letter-greeting">Gửi <span data-guest-name>Quý khách</span>,</p>
+          <p class="letter-body" data-field="message"></p>
+          <p class="letter-sign">Thương mến,</p>
+          <p class="letter-name" data-field="shortName" data-fallback="Tân cử nhân">Tân cử nhân</p>
+        </article>
       </section>
 
-      <section id="event" class="event section" aria-labelledby="event-title">
-        <div class="container">
-          <div data-anim="rise">
-            <p class="eyebrow">Save the date</p>
-            <h2 id="event-title" class="section-title">Ngày chung vui</h2>
-          </div>
-          <div class="date-card" data-anim="flip">
-            <p id="event-weekday" class="date-weekday">Thứ Ba</p>
-            <p class="date-row"><span id="event-month" class="date-side">Tháng 11</span><span id="event-day" class="date-day">03</span><span id="event-year" class="date-side">2026</span></p>
-            <p id="event-time" class="date-time" hidden></p>
-            <div id="calendar" class="calendar" aria-hidden="true"></div>
-          </div>
+      <!-- Đếm ngược trên nền ảnh trường -->
+      <section id="moment" class="moment" aria-labelledby="moment-title">
+        <img class="moment-bg" data-image="countdownBackground" src="assets/images/graduate-campus-sign.jpg" alt="" width="1600" height="1065" loading="lazy">
+        <div class="moment-inner">
+          <h2 id="moment-title" class="script-title" data-anim="rise">Đếm ngược</h2>
           <div id="countdown" class="countdown" role="timer" aria-live="off" data-anim="pop" hidden>
             <p><b id="cd-days">0</b><span>Ngày</span></p>
             <p data-unit="time"><b id="cd-hours">0</b><span>Giờ</span></p>
@@ -151,80 +166,77 @@
             <p data-unit="time"><b id="cd-seconds">0</b><span>Giây</span></p>
           </div>
           <p id="countdown-note" class="countdown-note" hidden></p>
+          <p class="moment-quote" data-anim="rise">Hẹn gặp bạn ngày <span data-date="short">03 · 11 · 2026</span></p>
         </div>
       </section>
 
-      <section id="location" class="location section" aria-labelledby="location-title" hidden>
-        <div class="container" data-anim="zoom">
-          <p class="eyebrow">Địa điểm</p>
-          <h2 id="location-title" class="section-title">Hẹn gặp tại</h2>
-          <p class="location-venue" data-field="venue" hidden></p>
-          <p class="location-address" data-field="address" hidden></p>
-          <a id="map-link" class="button" target="_blank" rel="noopener noreferrer" hidden>Xem bản đồ</a>
-        </div>
-      </section>
-
+      <!-- Album -->
       <section id="gallery" class="gallery section" aria-labelledby="gallery-title">
-        <div class="gallery-bg" aria-hidden="true">
-          <img data-image="galleryBackground" src="assets/images/graduate-campus-sign.jpg" alt="" width="1600" height="1065" loading="lazy" decoding="async">
-        </div>
-        <div class="container">
-          <div class="gallery-head" data-anim="rise">
-            <p class="eyebrow">Album</p>
-            <h2 id="gallery-title" class="section-title">Khoảnh khắc</h2>
-            <p class="section-lead">Một chặng đường, ngàn kỷ niệm — chạm vào ảnh để xem lớn hơn.</p>
-          </div>
-          <div id="gallery-grid" class="gallery-grid"></div>
-          <img class="gallery-swan" src="assets/decor/swan.svg" alt="" width="220" height="170" loading="lazy">
-        </div>
+        <h2 id="gallery-title" class="script-title" data-anim="rise">Khoảnh khắc</h2>
+        <p class="section-lead" data-anim="rise">Chạm vào ảnh để xem lớn hơn</p>
+        <div id="gallery-grid" class="gallery-grid"></div>
       </section>
 
+      <!-- Sổ lưu bút -->
       <section id="wishes" class="wishes section" aria-labelledby="wishes-title">
-        <div class="container wishes-layout">
-          <div class="wishes-intro" data-anim="left">
-            <p class="eyebrow">Sổ lưu bút</p>
-            <h2 id="wishes-title" class="section-title">Gửi lời chúc</h2>
-            <p class="section-lead">Đôi dòng nhắn gửi của bạn sẽ là món quà thật đẹp cho ngày hôm nay.</p>
-            <form id="wish-form" class="wish-form" novalidate>
-              <label for="wish-name">Tên của bạn</label>
-              <input id="wish-name" name="name" maxlength="100" autocomplete="name" required>
-              <label for="wish-message">Lời chúc</label>
-              <textarea id="wish-message" name="message" rows="4" minlength="3" maxlength="1000" required aria-describedby="wish-count"></textarea>
-              <p id="wish-count" class="field-note">0 / 1000 ký tự</p>
-              <button id="wish-submit" class="button" type="submit">Gửi lời chúc</button>
-              <p id="wish-status" class="form-status" role="status"></p>
-            </form>
-          </div>
-          <div class="wish-board" data-anim="right">
-            <p id="wish-board-status" class="wish-board-status" role="status">Lời chúc sẽ hiện ở đây.</p>
-            <ol id="wish-list" class="wish-list"></ol>
-            <button id="wish-more" class="text-button" type="button" hidden>Xem thêm lời chúc</button>
-          </div>
+        <h2 id="wishes-title" class="script-title" data-anim="rise">Gửi lời chúc</h2>
+        <div class="keepsake" data-anim="zoom" aria-hidden="true">
+          <div class="ks-back"></div>
+          <figure class="ks-photo ks-photo-left"><img data-image="closingImage" src="assets/images/graduate-gown-bouquet.jpg" alt="" width="1064" height="1600" loading="lazy"></figure>
+          <figure class="ks-photo ks-photo-right"><img data-image="polaroidImage" src="assets/images/graduate-stairs-bouquet.jpg" alt="" width="1065" height="1600" loading="lazy"></figure>
+          <div class="ks-pocket"></div>
+          <span class="seal ks-seal"><svg viewBox="0 0 100 100"><use href="#lily-emboss"/></svg></span>
+        </div>
+        <p class="section-lead" data-anim="rise">Một lời nhắn nhỏ của bạn sẽ là món quà thật đẹp cho ngày hôm nay.</p>
+        <form id="wish-form" class="wish-form" data-anim="rise" novalidate>
+          <label for="wish-name">Tên bạn là gì?</label>
+          <input id="wish-name" name="name" maxlength="100" autocomplete="name" required>
+          <label for="wish-message">Bạn muốn nhắn gì tới <span data-field="shortName" data-fallback="tân cử nhân">Khánh Linh</span>?</label>
+          <textarea id="wish-message" name="message" rows="4" minlength="3" maxlength="1000" required aria-describedby="wish-count"></textarea>
+          <p id="wish-count" class="field-note">0 / 1000 ký tự</p>
+          <button id="wish-submit" class="button" type="submit">Gửi cho <span data-field="shortName" data-fallback="tân cử nhân">Khánh Linh</span></button>
+          <p id="wish-status" class="form-status" role="status"></p>
+        </form>
+        <div class="wish-board">
+          <p id="wish-board-status" class="wish-board-status" role="status">Lời chúc sẽ hiện ở đây.</p>
+          <ol id="wish-list" class="wish-list"></ol>
+          <button id="wish-more" class="text-button" type="button" hidden>Xem thêm lời chúc</button>
         </div>
       </section>
     </main>
 
     <footer class="closing section">
-      <div class="container" data-anim="rise">
-        <div class="closing-frame">
-          <div class="pearl-frame pearl-frame-small">
-            <img data-image="closingImage" src="assets/images/graduate-gown-bouquet.jpg" alt="Tân cử nhân trong lễ phục, ôm bó hoa" width="1064" height="1600" loading="lazy">
-          </div>
-          <div class="closing-swans" data-parallax="-0.15" aria-hidden="true">
-            <img src="assets/decor/swan.svg" alt="" width="220" height="170" loading="lazy">
-            <img class="swan-mirror" src="assets/decor/swan.svg" alt="" width="220" height="170" loading="lazy">
-          </div>
-        </div>
-        <p class="closing-thanks script">Cảm ơn</p>
-        <p class="closing-text">Sự hiện diện của <span class="guest-inline" data-guest-name>Quý khách</span> là niềm vui lớn nhất trong ngày đặc biệt này.</p>
-        <p class="closing-name script" data-field="graduateName" hidden></p>
+      <div data-anim="rise">
+        <p class="closing-thanks">Thank you!</p>
+        <p class="closing-text">Sự hiện diện của <span class="guest-inline" data-guest-name>Quý khách</span> là niềm vui lớn nhất trong ngày đặc biệt này của mình.</p>
+        <svg class="closing-cap" viewBox="0 0 120 80" aria-hidden="true">
+          <path d="M60 10L112 30L60 50L8 30Z"/>
+          <path d="M30 39v17c0 7 13 13 30 13s30-6 30-13V39"/>
+          <path d="M100 34v22"/><circle cx="100" cy="59" r="3"/>
+        </svg>
+        <p class="closing-name" data-field="graduateName" hidden></p>
         <p class="closing-mark">TAZ Invitation</p>
       </div>
     </footer>
   </div>
 
+  <!-- Hình hoa ly dập nổi dùng chung cho các con dấu sáp -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="lily-emboss" viewBox="0 0 100 100">
+      <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M50 22c-6 9-6 19 0 28c6-9 6-19 0-28Z"/>
+        <path d="M50 50c-10-8-20-10-27-5c8 6 18 8 27 5Z"/>
+        <path d="M50 50c10-8 20-10 27-5c-8 6-18 8-27 5Z"/>
+        <path d="M50 50c-8 4-13 11-12 19c8-3 12-10 12-19Z"/>
+        <path d="M50 50c8 4 13 11 12 19c-8-3-12-10-12-19Z"/>
+        <path d="M50 50v28"/>
+      </g>
+    </symbol>
+  </svg>
+
   <button id="music-toggle" class="music-toggle" type="button" aria-pressed="false" hidden>
-    <span class="music-icon" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M6 12.5V3.2l7-1.4v8.7"/><circle cx="4.3" cy="12.5" r="1.8"/><circle cx="11.3" cy="10.5" r="1.8"/></svg></span><span id="music-label">Bật nhạc</span>
+    <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 12.5V3.2l7-1.4v8.7"/><circle cx="4.3" cy="12.5" r="1.8"/><circle cx="11.3" cy="10.5" r="1.8"/></svg>
+    <span id="music-label" class="visually-hidden">Bật nhạc</span>
   </button>
   <audio id="bg-audio" loop preload="none"></audio>
 

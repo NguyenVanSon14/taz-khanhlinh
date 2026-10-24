@@ -8,8 +8,8 @@ import { initWishes } from "./wishes.js";
 import { initScrollEffects } from "./scroll-effects.js";
 
 function renderFields(data) {
-  const study = [data.degree, data.major, data.university].filter(Boolean).join(" · ");
-  const values = { ...data, study };
+  // Tên ngắn (thường là tên gọi) dùng ở khung tên, chữ ký và nút gửi lời chúc; thiếu thì dùng họ tên đầy đủ.
+  const values = { ...data, shortName: data.shortName || data.graduateName };
   for (const element of document.querySelectorAll("[data-field]")) {
     const value = values[element.dataset.field] || element.dataset.fallback || "";
     element.textContent = value;

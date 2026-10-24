@@ -1,19 +1,24 @@
 // Màn mở thiệp và nhạc nền. Nhạc chỉ phát sau khi khách bấm mở.
-// Trình tự: tháo nơ → hoa nổ → thẻ tên khách bật ra (dừng ~2 giây, chạm để bỏ qua) → vào thiệp.
-import { burstFlowers, preloadBurst, startPetalRain } from "./flower-burst.js";
+// Trình tự (CSS theo body.is-opening): con dấu vỡ → nắp phong bì lật → thư rút ra → hoa nổ → polaroid trượt vào
+// → dừng cho khách đọc tên (chạm để bỏ qua) → vào thiệp.
+import { burstFlowers, preloadBurst } from "./flower-burst.js";
 
 const cover = document.getElementById("cover");
 const openButton = document.getElementById("open-button");
+const envelope = cover.querySelector(".envelope");
 const page = document.getElementById("page");
 const audio = document.getElementById("bg-audio");
 const toggle = document.getElementById("music-toggle");
 const toggleLabel = document.getElementById("music-label");
 
-// Mốc thời gian (ms) tính từ lúc bấm nơ
-const BURST_AT = 450;
-const CARD_AT = 600;
-const LEAVE_AT = 3000;
+// Mốc thời gian (ms) tính từ lúc bấm con dấu; khớp với độ trễ trong css/style.css (phần MÀN MỞ THIỆP)
+const BURST_AT = 1700;
+const REVEAL_AT = 2600;
+const LEAVE_AT = 7000;
 const LEAVE_DURATION = 700;
+const SPARKLES = 18;
+const DROPLETS = 9;
+const STARS = 6;
 let opened = false;
 let leaving = false;
 let leaveTimer;
@@ -41,7 +46,6 @@ function finishOpening() {
   document.body.classList.add("is-open");
   page.inert = false;
   if (audio.src) toggle.hidden = false;
-  if (!reducedMotion()) startPetalRain();
   document.getElementById("hero-title").focus({ preventScroll: true });
 }
 
@@ -56,14 +60,16 @@ function openInvitation() {
     return;
   }
   document.body.classList.add("is-opening");
-  // Hoa nổ từ nút thắt của nơ, nằm dưới thẻ tên để không che chữ
-  const bow = openButton.getBoundingClientRect();
-  window.setTimeout(() => burstFlowers(bow.left + bow.width / 2, bow.top + bow.height * 0.37, cover), BURST_AT);
+  // Hoa nổ từ miệng phong bì, nằm dưới lá thư để không che chữ
+  window.setTimeout(() => {
+    const mouth = envelope.getBoundingClientRect();
+    burstFlowers(mouth.left + mouth.width / 2, mouth.top + mouth.height * 0.2, cover);
+  }, BURST_AT);
   window.setTimeout(() => {
     document.body.classList.add("is-revealing");
     cover.addEventListener("click", leave, { once: true });
     document.addEventListener("keydown", leave, { once: true });
-  }, CARD_AT);
+  }, REVEAL_AT);
   leaveTimer = window.setTimeout(leave, LEAVE_AT);
 }
 
@@ -76,8 +82,34 @@ function leave() {
   window.setTimeout(finishOpening, LEAVE_DURATION);
 }
 
+// Rải lấp lánh, giọt nước và sao lên nền màn mở thiệp (vị trí, cỡ, nhịp ngẫu nhiên).
+function decorateScene() {
+  const layer = cover.querySelector(".scene-sparkles");
+  const random = (min, max) => min + Math.random() * (max - min);
+  const add = (className, count, size, extra) => {
+    for (let i = 0; i < count; i += 1) {
+      const dot = document.createElement("span");
+      dot.className = className;
+      dot.style.left = `${random(2, 96).toFixed(1)}%`;
+      dot.style.top = `${random(2, 94).toFixed(1)}%`;
+      dot.style.setProperty("--s", `${random(...size).toFixed(0)}px`);
+      dot.style.setProperty("--d", `${random(2.4, 5).toFixed(1)}s`);
+      dot.style.setProperty("--delay", `${(-random(0, 5)).toFixed(1)}s`);
+      extra?.(dot);
+      layer.append(dot);
+    }
+  };
+  add("sparkle", SPARKLES, [8, 22]);
+  add("droplet", DROPLETS, [6, 16]);
+  add("star", STARS, [12, 26], (dot) => {
+    dot.style.setProperty("--c", Math.random() < 0.5 ? "#F5B6C6" : "#FFF7F8");
+    dot.style.setProperty("--d", `${random(7, 12).toFixed(1)}s`);
+  });
+}
+
 export function initOpening() {
   page.inert = true;
+  decorateScene();
   openButton.addEventListener("click", openInvitation);
   if (!reducedMotion()) preloadBurst();
 

@@ -1,14 +1,16 @@
 # Thiệp mời Lễ Tốt Nghiệp – 03/11/2026
 
-Thiệp tông hồng phấn cổ điển, gồm khung oval ngọc trai, nơ hồng, hoa ly và thiên nga vẽ kiểu màu nước. Mở thiệp bằng cách **tháo nơ**:
+Thiệp tông hồng sang trọng kiểu thiệp in: giấy hồng phấn, chữ hồng rượu vang, điểm nhũ vàng champagne, con dấu sáp hoa ly. Bố cục một cột như tấm thiệp trên điện thoại; trên máy tính thiệp nằm giữa nền hồng.
 
-1. Khách chạm vào chiếc nơ: nơ bung ra, dải ruy băng tách đôi, nhạc bắt đầu phát.
-2. Hoa ly, hoa nhỏ, cánh hoa và ngọc trai nổ tung từ nút thắt.
-3. **Thẻ tên khách** bật ra và dừng khoảng 2 giây. Khách chạm vào thẻ thì vào thiệp ngay.
+Mở thiệp bằng **phong bì niêm con dấu sáp**:
 
-Máy bật "giảm chuyển động" thì thiệp mở ngay, không có hoa nổ.
+1. Khách chạm con dấu: dấu vỡ, nắp phong bì lật lên, nhạc bắt đầu phát.
+2. Lá thư "Thân mời [tên khách] tới dự lễ tốt nghiệp của …" rút ra khỏi phong bì, hoa ly và ngọc trai bung ra, ảnh polaroid trượt vào.
+3. Thư dừng cho khách đọc (khoảng 4 giây), khách chạm bất kỳ đâu thì vào thiệp ngay.
 
-Khi cuộn: mỗi phần có kiểu hiện riêng (trượt trái/phải, phóng to, thẻ ngày lật, lá thư mở như giấy gấp, lịch bật từng ngày) và **chạy lại theo hướng cuộn** mỗi lần lướt lên/xuống. Hoa ly, thiên nga trôi theo cuộn (parallax), cánh hoa rơi nhẹ. Album: ảnh zoom ra vào chậm, cứ khoảng 3,6 giây hai ảnh lật đổi chỗ (chỉ chạy khi album đang trên màn hình; chỉnh nhịp ở `SHUFFLE_EVERY` trong `js/gallery.js`). Mọi ảnh cùng một khung 4:5 (máy tính 3 cột, điện thoại 2 cột; ảnh được cắt vừa khung). Khung ảnh viền satin hồng, chỉ đôi, hoa và ngọc trai ở góc, vệt sáng lướt qua, rê chuột thì ảnh nhấc lên (CSS `.gallery-item` trong `css/style.css`). Code ở `js/scroll-effects.js`; muốn đổi kiểu hiện của một khối thì sửa thuộc tính `data-anim` trong `index.html` (`rise`, `left`, `right`, `zoom`, `flip`, `unfold`, `pop`).
+Máy bật "giảm chuyển động" thì thiệp mở ngay, không có hiệu ứng. Mốc thời gian ở đầu `js/opening.js`, độ trễ từng bước ở phần MÀN MỞ THIỆP trong `css/style.css`.
+
+Khi cuộn: mỗi khối có kiểu hiện riêng (trượt, phóng to, khối ngày lật, lá thư mở như giấy gấp, ảnh rút lên khỏi phong bì) và **chạy lại theo hướng cuộn**. Album: mọi ảnh cùng khung 4:5, 2 cột, ảnh zoom ra vào chậm, cứ khoảng 3,6 giây hai ảnh lật đổi chỗ (chỉ chạy khi album đang trên màn hình; chỉnh nhịp ở `SHUFFLE_EVERY` trong `js/gallery.js`). Code ở `js/scroll-effects.js`; đổi kiểu hiện của một khối bằng thuộc tính `data-anim` trong `index.html` (`rise`, `left`, `right`, `zoom`, `flip`, `unfold`, `pop`).
 
 Viết bằng HTML/CSS/JS thuần, không cần build.
 
@@ -18,31 +20,32 @@ Viết bằng HTML/CSS/JS thuần, không cần build.
 
 ## Thứ tự các phần
 
-1. Mở thiệp (tháo nơ → hoa nổ → thẻ tên)
-2. Hero: ảnh trong khung ngọc trai
-3. Lời mời (tên khách)
+1. Mở thiệp (phong bì → lá thư có tên khách → polaroid)
+2. Đầu thiệp: "Trân trọng kính mời [tên khách]" + bộ ảnh ghép (ảnh rút từ phong bì, polaroid, khung tên viền ren, tem ngày, Save the Date, địa điểm)
+3. Thông tin lễ: ngành, trường, thứ, ngày tháng năm, giờ, nơi tổ chức, nút Chỉ đường
 4. Đôi lời gửi bạn: lá thư "Gửi [tên khách]," ký tên người tốt nghiệp
-5. Ngày chung vui: lịch tháng và đếm ngược
-6. Địa điểm (tự ẩn khi chưa có)
-7. Album
-8. Sổ lưu bút
-9. Lời cảm ơn
+5. Đếm ngược trên nền ảnh trường (trục dọc như dòng thời gian)
+6. Album
+7. Sổ lưu bút: phong bì hai ảnh, form và các lời chúc
+8. Thank you
 
 ## Sửa nội dung → chỉ sửa `invitation.json`
 
 | Trường | Ý nghĩa | Để trống thì |
 |---|---|---|
 | `graduateName` | Họ tên người tốt nghiệp | Hiện "Tân cử nhân" |
-| `degree`, `major`, `university` | Học vị, ngành, trường | Ẩn dòng này |
-| `date` | Ngày lễ, dạng `YYYY-MM-DD` | Ẩn phần Ngày chung vui |
+| `shortName` | Tên gọi ngắn (ví dụ "Khánh Linh"), dùng ở khung tên, chữ ký lá thư, nút "Gửi cho …" | Dùng họ tên đầy đủ |
+| `major`, `university` | Ngành, trường (hai cột ở phần Thông tin lễ) | Ẩn cột đó |
+| `date` | Ngày lễ, dạng `YYYY-MM-DD` | Ẩn khối ngày và phần Đếm ngược |
 | `time` | Giờ lễ `HH:MM` (giờ Việt Nam) | Đếm ngược chỉ theo ngày, không hiện giờ |
 | `venue`, `address`, `mapUrl` | Nơi tổ chức, địa chỉ, link Google Maps (`https://…`) | Ẩn phần Địa điểm |
 | `message` | Nội dung lá thư "Đôi lời gửi bạn". Dùng `\n\n` để tách đoạn. | Ẩn cả phần thư |
 | `siteUrl` | Link chính thức của thiệp (trang admin dùng làm gốc khi tạo link) | – |
-| `coverImage`, `invitationImage`, `closingImage` | Ảnh hero, ảnh lời mời, ảnh cuối | Giữ ảnh mặc định trong HTML |
-| `coverImageFocus`, `invitationImageFocus`, `closingImageFocus` | Điểm lấy nét khi ảnh bị cắt vừa khung, dạng `"ngang% dọc%"`. Ví dụ `"50% 10%"` là giữa, sát phía trên. Ảnh bị mất đầu thì giảm số dọc, bị lệch người thì chỉnh số ngang | Lấy nét `50% 22%` |
+| `coverImage`, `invitationImage` | Ảnh rút ra từ phong bì và ảnh polaroid ở bộ ảnh ghép đầu thiệp | Giữ ảnh mặc định trong HTML |
+| `closingImage`, `polaroidImage` | Hai ảnh trong phong bì ở Sổ lưu bút; `polaroidImage` cũng là ảnh polaroid ở màn mở thiệp | Giữ ảnh mặc định trong HTML |
+| `countdownBackground` | Ảnh nền tràn khung của phần Đếm ngược (đang là ảnh trường QNU) | Giữ ảnh mặc định trong HTML |
+| `…Focus` (vd. `coverImageFocus`) | Điểm lấy nét khi ảnh bị cắt vừa khung, dạng `"ngang% dọc%"`. Ví dụ `"50% 10%"` là giữa, sát phía trên. Ảnh bị mất đầu thì giảm số dọc, bị lệch người thì chỉnh số ngang | Lấy nét `50% 22%` |
 | `galleryImages` | Danh sách ảnh album (tối đa 12) | Ẩn album |
-| `galleryBackground`, `galleryBackgroundFocus` | Ảnh nền riêng của phần Khoảnh khắc (đứng yên khi cuộn, phủ hồng nhẹ) và điểm lấy nét | Giữ ảnh mặc định trong HTML |
 | `audioUrl` | File nhạc trong `assets/audio/` | Ẩn nút nhạc |
 
 Ảnh và nhạc đặt vào `assets/images/` hoặc `assets/audio/`, rồi ghi đường dẫn vào `invitation.json`.
@@ -53,7 +56,7 @@ Viết bằng HTML/CSS/JS thuần, không cần build.
 
 ## Link mời riêng cho từng khách
 
-- Dạng link: `…/khanhlinh?name=Th%E1%BA%A7y%20Minh`. Thiệp sẽ hiện "Kính gửi **Thầy Minh**".
+- Dạng link: `…/khanhlinh?name=Th%E1%BA%A7y%20Minh`. Thiệp sẽ hiện "Thân mời **Thầy Minh**" trên lá thư và "Trân trọng kính mời **Thầy Minh**" ở đầu thiệp.
 - Link cũ dạng `?guest=` vẫn chạy. Nếu link có cả hai tham số thì `name` được ưu tiên.
 - Link không có tên thì thiệp hiện "Quý khách".
 - Tên được làm sạch trước khi hiện: bỏ ký tự điều khiển, gộp khoảng trắng, tối đa 80 ký tự. Tên luôn hiện dưới dạng chữ thường, không chạy HTML hay script.

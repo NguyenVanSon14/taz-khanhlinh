@@ -2,6 +2,7 @@
 
 const TEXT_LIMITS = {
   graduateName: 120,
+  shortName: 60,
   degree: 120,
   major: 160,
   university: 200,
@@ -10,7 +11,7 @@ const TEXT_LIMITS = {
   message: 1500
 };
 
-const IMAGE_FIELDS = ["coverImage", "invitationImage", "closingImage", "galleryBackground"];
+const IMAGE_FIELDS = ["coverImage", "invitationImage", "closingImage", "countdownBackground", "polaroidImage"];
 
 // Bỏ ký tự điều khiển; message giữ xuống dòng, các trường khác gộp về một dòng.
 export function cleanText(value, max, keepLines = false) {

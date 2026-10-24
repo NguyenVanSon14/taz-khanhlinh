@@ -1,5 +1,6 @@
 {
   "graduateName": "Phạm Thị Khánh Linh",
+  "shortName": "Khánh Linh",
   "degree": "",
   "major": "Sư phạm Tiếng Anh",
   "university": "Trường Đại học Quy Nhơn",
@@ -16,8 +17,10 @@
   "invitationImageFocus": "56% 40%",
   "closingImage": "assets/images/graduate-gown-bouquet.jpg",
   "closingImageFocus": "50% 4%",
-  "galleryBackground": "assets/images/graduate-campus-sign.jpg",
-  "galleryBackgroundFocus": "50% 55%",
+  "countdownBackground": "assets/images/graduate-campus-sign.jpg",
+  "countdownBackgroundFocus": "50% 50%",
+  "polaroidImage": "assets/images/graduate-stairs-bouquet.jpg",
+  "polaroidImageFocus": "50% 30%",
   "galleryImages": [
     "assets/images/graduate-staircase-window.jpg",
     "assets/images/graduate-diploma-portrait.jpg",
