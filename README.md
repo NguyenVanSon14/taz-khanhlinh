@@ -128,7 +128,7 @@ js/main.js           khởi động thiệp
 js/invitation-data.js  đọc + làm sạch invitation.json
 js/guest-name.js     đọc ?name= / ?guest=, hiển thị tên khách
 js/opening.js        màn tháo nơ + thẻ tên + nhạc
-js/flower-burst.js   hiệu ứng hoa nổ + cánh hoa rơi
+js/sparkles.js       ánh nhũ vàng bung từ con dấu + kim tuyến rơi khi vào thiệp
 js/scroll-effects.js hiệu ứng khi cuộn + parallax
 js/event-details.js  ngày, lịch, đếm ngược, địa điểm
 js/gallery.js        album + xem ảnh lớn

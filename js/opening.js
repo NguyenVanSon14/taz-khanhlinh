@@ -1,21 +1,20 @@
 // Màn mở thiệp và nhạc nền. Nhạc chỉ phát sau khi khách bấm mở.
-// Trình tự (CSS theo body.is-opening): con dấu vỡ → nắp phong bì lật → thư rút ra → hoa nổ → polaroid trượt vào
-// → dừng cho khách đọc tên (chạm để bỏ qua) → vào thiệp.
-import { burstFlowers, preloadBurst } from "./flower-burst.js";
+// Trình tự (CSS theo body.is-opening): con dấu vỡ, ánh nhũ vàng bung ra → nắp phong bì lật → thư rút ra → polaroid trượt vào
+// → dừng cho khách đọc tên (chạm để bỏ qua) → phong bì phóng tới rồi tan, kim tuyến rơi → vào thiệp.
+import { burstSparkles, glitterShower } from "./sparkles.js";
 
 const cover = document.getElementById("cover");
 const openButton = document.getElementById("open-button");
-const envelope = cover.querySelector(".envelope");
 const page = document.getElementById("page");
 const audio = document.getElementById("bg-audio");
 const toggle = document.getElementById("music-toggle");
 const toggleLabel = document.getElementById("music-label");
 
 // Mốc thời gian (ms) tính từ lúc bấm con dấu; khớp với độ trễ trong css/style.css (phần MÀN MỞ THIỆP)
-const BURST_AT = 1700;
+const BURST_AT = 180;
 const REVEAL_AT = 2600;
 const LEAVE_AT = 7000;
-const LEAVE_DURATION = 700;
+const LEAVE_DURATION = 800;
 const SPARKLES = 18;
 const DROPLETS = 9;
 const STARS = 6;
@@ -46,6 +45,7 @@ function finishOpening() {
   document.body.classList.add("is-open");
   page.inert = false;
   if (audio.src) toggle.hidden = false;
+  if (!reducedMotion()) glitterShower();
   document.getElementById("hero-title").focus({ preventScroll: true });
 }
 
@@ -60,11 +60,9 @@ function openInvitation() {
     return;
   }
   document.body.classList.add("is-opening");
-  // Hoa nổ từ miệng phong bì, nằm dưới lá thư để không che chữ
-  window.setTimeout(() => {
-    const mouth = envelope.getBoundingClientRect();
-    burstFlowers(mouth.left + mouth.width / 2, mouth.top + mouth.height * 0.2, cover);
-  }, BURST_AT);
+  // Ánh nhũ vàng bung ra từ con dấu đúng lúc dấu vỡ
+  const seal = openButton.getBoundingClientRect();
+  window.setTimeout(() => burstSparkles(seal.left + seal.width / 2, seal.top + seal.height / 2, cover), BURST_AT);
   window.setTimeout(() => {
     document.body.classList.add("is-revealing");
     cover.addEventListener("click", leave, { once: true });
@@ -111,7 +109,6 @@ export function initOpening() {
   page.inert = true;
   decorateScene();
   openButton.addEventListener("click", openInvitation);
-  if (!reducedMotion()) preloadBurst();
 
   toggle.addEventListener("click", () => {
     if (audio.paused) {
