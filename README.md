@@ -2,9 +2,9 @@
 
 Thiệp tông hồng sang trọng kiểu thiệp in: giấy hồng phấn, chữ hồng rượu vang, điểm nhũ vàng champagne, con dấu sáp hoa ly. Bố cục một cột như tấm thiệp trên điện thoại; trên máy tính thiệp nằm giữa nền hồng.
 
-Mở thiệp bằng **phong bì niêm con dấu sáp**:
+Mở thiệp bằng **phong bì gài trái tim nhỏ viền nhũ vàng**:
 
-1. Khách chạm con dấu: dấu vỡ, nắp phong bì lật lên, nhạc bắt đầu phát.
+1. Khách chạm trái tim: tim bật ra, ánh nhũ vàng bung, nắp phong bì lật lên, nhạc bắt đầu phát.
 2. Lá thư "Thân mời [tên khách] tới dự lễ tốt nghiệp của …" rút ra khỏi phong bì, hoa ly và ngọc trai bung ra, ảnh polaroid trượt vào.
 3. Thư dừng cho khách đọc (khoảng 4 giây), khách chạm bất kỳ đâu thì vào thiệp ngay.
 

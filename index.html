@@ -62,11 +62,23 @@
       </div>
       <div class="env-flap"></div>
       <button id="open-button" class="wax-seal" type="button" aria-describedby="cover-hint">
-        <svg viewBox="0 0 100 100" aria-hidden="true"><use href="#lily-emboss"/></svg>
+        <svg viewBox="0 0 64 58" aria-hidden="true">
+          <defs>
+            <linearGradient id="heart-fill" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#F8CFDA"/><stop offset="0.5" stop-color="#E28EA6"/><stop offset="1" stop-color="#B4567A"/>
+            </linearGradient>
+            <linearGradient id="heart-gold" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#F3E0B4"/><stop offset="0.45" stop-color="#C69E62"/><stop offset="0.7" stop-color="#F0DBAE"/><stop offset="1" stop-color="#A9844F"/>
+            </linearGradient>
+          </defs>
+          <path d="M32 54C14 41 4 31 4 18.5 4 10 10.5 4 18.5 4c5.6 0 10.4 3 13.5 7.6C35.1 7 39.9 4 45.5 4 53.5 4 60 10 60 18.5 60 31 50 41 32 54Z" fill="url(#heart-fill)" stroke="url(#heart-gold)" stroke-width="2.6"/>
+          <path d="M32 54C14 41 4 31 4 18.5 4 10 10.5 4 18.5 4c5.6 0 10.4 3 13.5 7.6C35.1 7 39.9 4 45.5 4 53.5 4 60 10 60 18.5 60 31 50 41 32 54Z" transform="translate(9 8.6) scale(0.72)" fill="none" stroke="#F6E6C4" stroke-width="2" stroke-dasharray="2.5 3.5" stroke-linecap="round" opacity="0.85"/>
+          <path d="M12.5 15.5c1.6-3.6 5-5.2 8.6-4.8" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" opacity="0.75"/>
+        </svg>
         <span class="visually-hidden">Mở thiệp</span>
       </button>
     </div>
-    <p id="cover-hint" class="cover-hint">Chạm vào con dấu để mở thiệp</p>
+    <p id="cover-hint" class="cover-hint">Chạm vào trái tim để mở thiệp</p>
 
     <figure class="cover-polaroid" aria-hidden="true">
       <img data-image="polaroidImage" src="assets/images/graduate-stairs-bouquet.jpg" alt="" width="1065" height="1600">
