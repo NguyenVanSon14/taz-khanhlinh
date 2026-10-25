@@ -54,7 +54,7 @@ Viết bằng HTML/CSS/JS thuần, không cần build.
 
 **Ảnh trang trí đã tách nền** (trong `assets/decor/`): `seal-l.webp` (con dấu sáp chữ L: nút mở thiệp và các con dấu trên phong bì), `lily-pink.webp` (bông ly hồng: nền màn mở thiệp, góc phải màn mở, cạnh khung tên), `swan-bow.webp` (thiên nga thắt nơ: góc trái màn mở và phần Thank you).
 
-**Khi đổi ngày lễ,** cập nhật thêm các thẻ `<title>` và `og:*` trong `index.html`, Facebook và Zalo đọc trực tiếp HTML chứ không đọc `invitation.json`. Ảnh hiện kèm khi gửi link là `assets/images/og-staircase.jpg` (1200×630, chỉ là ảnh chụp, không có chữ nên không cần làm lại khi đổi ngày).
+**Khi đổi ngày lễ,** cập nhật thêm các thẻ `<title>` và `og:*` trong `index.html` (tiêu đề khi gửi link đang ghi tên gọi "Khánh Linh"), Facebook và Zalo đọc trực tiếp HTML chứ không đọc `invitation.json`. Ảnh hiện kèm khi gửi link là `assets/images/og-staircase.jpg` (1200×630, chỉ là ảnh chụp, không có chữ nên không cần làm lại khi đổi ngày).
 
 ## Link mời riêng cho từng khách
 
