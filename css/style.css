@@ -286,10 +286,28 @@ button, input, textarea { font: inherit; color: inherit; }
 @media (min-width: 760px) {
   .cover-polaroid { left: calc(50% - var(--env-w) / 2 - var(--pol-w) - 28px); bottom: auto; top: 50%; }
 }
-/* Điện thoại thấp: polaroid nhỏ và sát đáy để không chạm lá thư */
-@media (max-width: 759px) and (max-height: 700px) {
-  .cover-polaroid { --pol-w: 92px; bottom: 30px; padding: 6px 6px 22px; }
-  .cover-polaroid figcaption { font-size: 0.95rem; }
+/* Điện thoại: góc dưới đã có thiên nga và bông ly, nên polaroid trượt vào góc trên bên phải
+   (tiêu đề thu nhỏ lúc mở nên chỗ này trống) */
+@media (max-width: 759px) {
+  .cover-polaroid {
+    --pol-w: clamp(64px, 19vw, 96px);
+    left: auto; right: 4vw; bottom: auto; top: clamp(12px, 3vh, 36px);
+    padding: 6px 6px 22px;
+    transform: translate(40vw, -30vh) rotate(30deg);
+  }
+  .cover .cover-polaroid figcaption { bottom: 2px; padding-inline: 0; font-size: 0.72rem; text-overflow: clip; overflow: visible; }
+  body.is-opening .cover-polaroid { animation-name: polaroid-in-top; }
+  /* Thiên nga nằm trên phong bì để không bị che đầu */
+  .cover .cover-swan { z-index: 4; }
+}
+/* Điện thoại màn thấp: thu nhỏ thiên nga và bông ly cho vừa khoảng trống dưới phong bì */
+@media (max-width: 759px) and (max-height: 720px) {
+  .cover .cover-swan { width: 62px; }
+  .cover .cover-lily { width: 104px; }
+}
+@keyframes polaroid-in-top {
+  from { opacity: 0; transform: translate(40vw, -30vh) rotate(30deg); }
+  to { opacity: 1; transform: translate(0, 0) rotate(8deg); }
 }
 .cover-polaroid figcaption {
   position: absolute; left: 0; right: 0; bottom: 3px;
