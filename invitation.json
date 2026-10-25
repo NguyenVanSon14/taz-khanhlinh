@@ -21,6 +21,8 @@
   "countdownBackgroundFocus": "50% 32%",
   "polaroidImage": "assets/images/graduate-staircase-window.jpg",
   "polaroidImageFocus": "50% 50%",
+  "panelImage": "assets/images/graduate-staircase-window.jpg",
+  "panelImageFocus": "15% 50%",
   "galleryImages": [
     "assets/images/graduate-staircase-window.jpg",
     "assets/images/graduate-diploma-portrait.jpg",

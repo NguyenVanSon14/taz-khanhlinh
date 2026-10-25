@@ -43,6 +43,7 @@ Viết bằng HTML/CSS/JS thuần, không cần build.
 | `siteUrl` | Link chính thức của thiệp (trang admin dùng làm gốc khi tạo link) | – |
 | `coverImage`, `invitationImage` | Ảnh rút ra từ phong bì và ảnh polaroid ở bộ ảnh ghép đầu thiệp | Giữ ảnh mặc định trong HTML |
 | `closingImage`, `polaroidImage` | Hai ảnh trong phong bì ở Sổ lưu bút; `polaroidImage` cũng là ảnh polaroid ở màn mở thiệp | Giữ ảnh mặc định trong HTML |
+| `panelImage` | Ảnh lớn đứng yên bên trái khi xem trên máy tính (màn hình từ 1200px) | Giữ ảnh mặc định trong HTML |
 | `countdownBackground` | Ảnh nền tràn khung của phần Đếm ngược (đang là ảnh ngồi cầu thang) | Giữ ảnh mặc định trong HTML |
 | `…Focus` (vd. `coverImageFocus`) | Điểm lấy nét khi ảnh bị cắt vừa khung, dạng `"ngang% dọc%"`. Ví dụ `"50% 10%"` là giữa, sát phía trên. Ảnh bị mất đầu thì giảm số dọc, bị lệch người thì chỉnh số ngang | Lấy nét `50% 22%` |
 | `galleryImages` | Danh sách ảnh album (tối đa 12) | Ẩn album |

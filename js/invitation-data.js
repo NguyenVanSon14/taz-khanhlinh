@@ -11,7 +11,7 @@ const TEXT_LIMITS = {
   message: 1500
 };
 
-const IMAGE_FIELDS = ["coverImage", "invitationImage", "closingImage", "countdownBackground", "polaroidImage"];
+const IMAGE_FIELDS = ["coverImage", "invitationImage", "closingImage", "countdownBackground", "polaroidImage", "panelImage"];
 
 // Bỏ ký tự điều khiển; message giữ xuống dòng, các trường khác gộp về một dòng.
 export function cleanText(value, max, keepLines = false) {
