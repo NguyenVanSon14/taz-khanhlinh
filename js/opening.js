@@ -17,7 +17,7 @@ const LEAVE_AT = 7000;
 const LEAVE_DURATION = 800;
 const SPARKLES = 18;
 const DROPLETS = 9;
-const STARS = 6;
+const STARS = 10;
 let opened = false;
 let leaving = false;
 let leaveTimer;
@@ -99,7 +99,7 @@ function decorateScene() {
   };
   add("sparkle", SPARKLES, [8, 22]);
   add("droplet", DROPLETS, [6, 16]);
-  add("star", STARS, [12, 26], (dot) => {
+  add("star", STARS, [14, 34], (dot) => {
     dot.style.setProperty("--c", Math.random() < 0.5 ? "#F5B6C6" : "#FFF7F8");
     dot.style.setProperty("--d", `${random(7, 12).toFixed(1)}s`);
   });

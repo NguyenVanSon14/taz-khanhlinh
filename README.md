@@ -2,9 +2,9 @@
 
 Thiệp tông hồng sang trọng kiểu thiệp in: giấy hồng phấn, chữ hồng rượu vang, điểm nhũ vàng champagne, con dấu sáp hoa ly. Bố cục một cột như tấm thiệp trên điện thoại; trên máy tính thiệp nằm giữa nền hồng.
 
-Mở thiệp bằng **phong bì gài trái tim nhỏ viền nhũ vàng**:
+Mở thiệp bằng **phong bì niêm con dấu sáp chữ L**:
 
-1. Khách chạm trái tim: tim bật ra, ánh nhũ vàng bung, nắp phong bì lật lên, nhạc bắt đầu phát.
+1. Khách chạm con dấu: dấu bật ra, ánh nhũ vàng bung, nắp phong bì lật lên, nhạc bắt đầu phát.
 2. Lá thư "Thân mời [tên khách] tới dự lễ tốt nghiệp của …" rút ra khỏi phong bì, hoa ly và ngọc trai bung ra, ảnh polaroid trượt vào.
 3. Thư dừng cho khách đọc (khoảng 4 giây), khách chạm bất kỳ đâu thì vào thiệp ngay.
 
@@ -43,7 +43,7 @@ Viết bằng HTML/CSS/JS thuần, không cần build.
 | `siteUrl` | Link chính thức của thiệp (trang admin dùng làm gốc khi tạo link) | – |
 | `coverImage`, `invitationImage` | Ảnh rút ra từ phong bì và ảnh polaroid ở bộ ảnh ghép đầu thiệp | Giữ ảnh mặc định trong HTML |
 | `closingImage`, `polaroidImage` | Hai ảnh trong phong bì ở Sổ lưu bút; `polaroidImage` cũng là ảnh polaroid ở màn mở thiệp | Giữ ảnh mặc định trong HTML |
-| `countdownBackground` | Ảnh nền tràn khung của phần Đếm ngược (đang là ảnh trường QNU) | Giữ ảnh mặc định trong HTML |
+| `countdownBackground` | Ảnh nền tràn khung của phần Đếm ngược (đang là ảnh ngồi cầu thang) | Giữ ảnh mặc định trong HTML |
 | `…Focus` (vd. `coverImageFocus`) | Điểm lấy nét khi ảnh bị cắt vừa khung, dạng `"ngang% dọc%"`. Ví dụ `"50% 10%"` là giữa, sát phía trên. Ảnh bị mất đầu thì giảm số dọc, bị lệch người thì chỉnh số ngang | Lấy nét `50% 22%` |
 | `galleryImages` | Danh sách ảnh album (tối đa 12) | Ẩn album |
 | `audioUrl` | File nhạc trong `assets/audio/` | Ẩn nút nhạc |
@@ -51,6 +51,8 @@ Viết bằng HTML/CSS/JS thuần, không cần build.
 Ảnh và nhạc đặt vào `assets/images/` hoặc `assets/audio/`, rồi ghi đường dẫn vào `invitation.json`.
 
 **Đổi màu hoặc font:** chỉ sửa khối `:root` ở đầu `css/style.css`.
+
+**Ảnh trang trí đã tách nền** (trong `assets/decor/`): `seal-l.webp` (con dấu sáp chữ L: nút mở thiệp và các con dấu trên phong bì), `lily-pink.webp` (bông ly hồng: nền màn mở thiệp, góc phải màn mở, cạnh khung tên), `swan-bow.webp` (thiên nga thắt nơ: góc trái màn mở và phần Thank you).
 
 **Khi đổi ngày lễ,** cập nhật thêm các thẻ `<title>` và `og:*` trong `index.html`, Facebook và Zalo đọc trực tiếp HTML chứ không đọc `invitation.json`. Ảnh hiện kèm khi gửi link là `assets/images/og-staircase.jpg` (1200×630, chỉ là ảnh chụp, không có chữ nên không cần làm lại khi đổi ngày).
 

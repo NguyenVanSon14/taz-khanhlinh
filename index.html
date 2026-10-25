@@ -31,12 +31,12 @@
   <noscript><style>.cover{display:none}body.is-locked{overflow:auto}[data-anim]{opacity:1;transform:none}</style></noscript>
 </head>
 <body class="is-locked">
-  <!-- Màn mở thiệp: phong bì hồng niêm con dấu sáp. Chạm con dấu → nắp mở → thiệp rút ra, ảnh polaroid trượt vào -->
+  <!-- Màn mở thiệp: phong bì hồng niêm con dấu sáp chữ L. Chạm con dấu → nắp mở → thiệp rút ra, ảnh polaroid trượt vào -->
   <section id="cover" class="cover" role="dialog" aria-modal="true" aria-labelledby="cover-title" aria-describedby="cover-hint">
     <div class="cover-scene" aria-hidden="true">
-      <img class="scene-lily scene-lily-1" src="assets/decor/lily-bloom.svg" alt="" width="200" height="200">
-      <img class="scene-lily scene-lily-2" src="assets/decor/lily-bloom.svg" alt="" width="200" height="200">
-      <img class="scene-lily scene-lily-3" src="assets/decor/lily-bloom.svg" alt="" width="200" height="200">
+      <img class="scene-lily scene-lily-1" src="assets/decor/lily-pink.webp" alt="" width="480" height="453">
+      <img class="scene-lily scene-lily-2" src="assets/decor/lily-pink.webp" alt="" width="480" height="453">
+      <img class="scene-lily scene-lily-3" src="assets/decor/lily-pink.webp" alt="" width="480" height="453">
       <div class="scene-sparkles"></div>
     </div>
 
@@ -62,30 +62,18 @@
       </div>
       <div class="env-flap"></div>
       <button id="open-button" class="wax-seal" type="button" aria-describedby="cover-hint">
-        <svg viewBox="0 0 64 58" aria-hidden="true">
-          <defs>
-            <linearGradient id="heart-fill" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0" stop-color="#F8CFDA"/><stop offset="0.5" stop-color="#E28EA6"/><stop offset="1" stop-color="#B4567A"/>
-            </linearGradient>
-            <linearGradient id="heart-gold" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0" stop-color="#F3E0B4"/><stop offset="0.45" stop-color="#C69E62"/><stop offset="0.7" stop-color="#F0DBAE"/><stop offset="1" stop-color="#A9844F"/>
-            </linearGradient>
-          </defs>
-          <path d="M32 54C14 41 4 31 4 18.5 4 10 10.5 4 18.5 4c5.6 0 10.4 3 13.5 7.6C35.1 7 39.9 4 45.5 4 53.5 4 60 10 60 18.5 60 31 50 41 32 54Z" fill="url(#heart-fill)" stroke="url(#heart-gold)" stroke-width="2.6"/>
-          <path d="M32 54C14 41 4 31 4 18.5 4 10 10.5 4 18.5 4c5.6 0 10.4 3 13.5 7.6C35.1 7 39.9 4 45.5 4 53.5 4 60 10 60 18.5 60 31 50 41 32 54Z" transform="translate(9 8.6) scale(0.72)" fill="none" stroke="#F6E6C4" stroke-width="2" stroke-dasharray="2.5 3.5" stroke-linecap="round" opacity="0.85"/>
-          <path d="M12.5 15.5c1.6-3.6 5-5.2 8.6-4.8" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" opacity="0.75"/>
-        </svg>
+        <img src="assets/decor/seal-l.webp" alt="" width="220" height="211">
         <span class="visually-hidden">Mở thiệp</span>
       </button>
     </div>
-    <p id="cover-hint" class="cover-hint">Chạm vào trái tim để mở thiệp</p>
+    <p id="cover-hint" class="cover-hint">Chạm vào con dấu để mở thiệp</p>
 
     <figure class="cover-polaroid" aria-hidden="true">
-      <img data-image="polaroidImage" src="assets/images/graduate-stairs-bouquet.jpg" alt="" width="1065" height="1600">
+      <img data-image="polaroidImage" src="assets/images/graduate-staircase-window.jpg" alt="" width="1600" height="1084">
       <figcaption data-date="class">Class of 2026</figcaption>
     </figure>
-    <img class="cover-bouquet" src="assets/decor/lily.svg" alt="" width="240" height="320" aria-hidden="true">
-    <div class="cover-pearls" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+    <img class="cover-swan" src="assets/decor/swan-bow.webp" alt="" width="420" height="785" aria-hidden="true">
+    <img class="cover-lily" src="assets/decor/lily-pink.webp" alt="" width="480" height="453" aria-hidden="true">
     <p class="cover-continue" aria-hidden="true">Chạm để vào thiệp</p>
   </section>
 
@@ -105,13 +93,13 @@
           <div class="ce-back"></div>
           <figure class="ce-photo"><img data-image="coverImage" src="assets/images/graduate-diploma-portrait.jpg" alt="Tân cử nhân trong lễ phục, cầm bằng tốt nghiệp" width="1065" height="1600" fetchpriority="high"></figure>
           <div class="ce-pocket"></div>
-          <span class="seal ce-seal" aria-hidden="true"><svg viewBox="0 0 100 100"><use href="#lily-emboss"/></svg></span>
+          <img class="seal ce-seal" src="assets/decor/seal-l.webp" alt="" width="220" height="211">
         </div>
         <figure class="collage-polaroid" data-anim="left">
-          <img data-image="invitationImage" src="assets/images/graduate-hallway-glance.jpg" alt="Tân cử nhân ngoái nhìn ở hành lang" width="1600" height="1065">
+          <img data-image="invitationImage" src="assets/images/graduate-gown-bouquet.jpg" alt="Tân cử nhân trong lễ phục, ôm bó hoa" width="1064" height="1600">
         </figure>
         <div class="collage-name" data-anim="right">
-          <img class="collage-lily" src="assets/decor/lily.svg" alt="" width="240" height="320">
+          <img class="collage-lily" src="assets/decor/lily-pink.webp" alt="" width="480" height="453">
           <div class="name-frame">
             <p class="nf-caps">Tân cử nhân</p>
             <p class="nf-script" data-field="shortName" data-fallback="Tân cử nhân">Khánh Linh</p>
@@ -168,7 +156,7 @@
 
       <!-- Đếm ngược trên nền ảnh trường -->
       <section id="moment" class="moment" aria-labelledby="moment-title">
-        <img class="moment-bg" data-image="countdownBackground" src="assets/images/graduate-campus-sign.jpg" alt="" width="1600" height="1065" loading="lazy">
+        <img class="moment-bg" data-image="countdownBackground" src="assets/images/graduate-stairs-bouquet.jpg" alt="" width="1065" height="1600" loading="lazy">
         <div class="moment-inner">
           <h2 id="moment-title" class="script-title" data-anim="rise">Đếm ngược</h2>
           <div id="countdown" class="countdown" role="timer" aria-live="off" data-anim="pop" hidden>
@@ -194,10 +182,10 @@
         <h2 id="wishes-title" class="script-title" data-anim="rise">Gửi lời chúc</h2>
         <div class="keepsake" data-anim="zoom" aria-hidden="true">
           <div class="ks-back"></div>
-          <figure class="ks-photo ks-photo-left"><img data-image="closingImage" src="assets/images/graduate-gown-bouquet.jpg" alt="" width="1064" height="1600" loading="lazy"></figure>
-          <figure class="ks-photo ks-photo-right"><img data-image="polaroidImage" src="assets/images/graduate-stairs-bouquet.jpg" alt="" width="1065" height="1600" loading="lazy"></figure>
+          <figure class="ks-photo ks-photo-left"><img data-image="closingImage" src="assets/images/graduate-hallway-glance.jpg" alt="" width="1600" height="1065" loading="lazy"></figure>
+          <figure class="ks-photo ks-photo-right"><img data-image="polaroidImage" src="assets/images/graduate-staircase-window.jpg" alt="" width="1600" height="1084" loading="lazy"></figure>
           <div class="ks-pocket"></div>
-          <span class="seal ks-seal"><svg viewBox="0 0 100 100"><use href="#lily-emboss"/></svg></span>
+          <img class="seal ks-seal" src="assets/decor/seal-l.webp" alt="" width="220" height="211">
         </div>
         <p class="section-lead" data-anim="rise">Một lời nhắn nhỏ của bạn sẽ là món quà thật đẹp cho ngày hôm nay.</p>
         <form id="wish-form" class="wish-form" data-anim="rise" novalidate>
@@ -221,30 +209,12 @@
       <div data-anim="rise">
         <p class="closing-thanks">Thank you!</p>
         <p class="closing-text">Sự hiện diện của <span class="guest-inline" data-guest-name>Quý khách</span> là niềm vui lớn nhất trong ngày đặc biệt này của mình.</p>
-        <svg class="closing-cap" viewBox="0 0 120 80" aria-hidden="true">
-          <path d="M60 10L112 30L60 50L8 30Z"/>
-          <path d="M30 39v17c0 7 13 13 30 13s30-6 30-13V39"/>
-          <path d="M100 34v22"/><circle cx="100" cy="59" r="3"/>
-        </svg>
+        <img class="closing-swan" src="assets/decor/swan-bow.webp" alt="" width="420" height="785" loading="lazy">
         <p class="closing-name" data-field="graduateName" hidden></p>
         <p class="closing-mark">TAZ Invitation</p>
       </div>
     </footer>
   </div>
-
-  <!-- Hình hoa ly dập nổi dùng chung cho các con dấu sáp -->
-  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-    <symbol id="lily-emboss" viewBox="0 0 100 100">
-      <g fill="none" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M50 22c-6 9-6 19 0 28c6-9 6-19 0-28Z"/>
-        <path d="M50 50c-10-8-20-10-27-5c8 6 18 8 27 5Z"/>
-        <path d="M50 50c10-8 20-10 27-5c-8 6-18 8-27 5Z"/>
-        <path d="M50 50c-8 4-13 11-12 19c8-3 12-10 12-19Z"/>
-        <path d="M50 50c8 4 13 11 12 19c-8-3-12-10-12-19Z"/>
-        <path d="M50 50v28"/>
-      </g>
-    </symbol>
-  </svg>
 
   <button id="music-toggle" class="music-toggle" type="button" aria-pressed="false" hidden>
     <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 12.5V3.2l7-1.4v8.7"/><circle cx="4.3" cy="12.5" r="1.8"/><circle cx="11.3" cy="10.5" r="1.8"/></svg>
