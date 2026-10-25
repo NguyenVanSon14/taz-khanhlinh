@@ -34,7 +34,7 @@ Viết bằng HTML/CSS/JS thuần, không cần build.
 | Trường | Ý nghĩa | Để trống thì |
 |---|---|---|
 | `graduateName` | Họ tên người tốt nghiệp | Hiện "Tân cử nhân" |
-| `shortName` | Tên gọi ngắn (ví dụ "Khánh Linh"), dùng ở khung tên, chữ ký lá thư, nút "Gửi cho …" | Dùng họ tên đầy đủ |
+| `shortName` | Tên gọi ngắn (ví dụ "Khánh Linh"). Thiệp hiện tên này ở mọi chỗ: lá thư trong phong bì, khung tên, chữ ký, nút "Gửi cho …", lời cảm ơn | Dùng họ tên đầy đủ |
 | `major`, `university` | Ngành, trường (hai cột ở phần Thông tin lễ) | Ẩn cột đó |
 | `date` | Ngày lễ, dạng `YYYY-MM-DD` | Ẩn khối ngày và phần Đếm ngược |
 | `time` | Giờ lễ `HH:MM` (giờ Việt Nam) | Đếm ngược chỉ theo ngày, không hiện giờ |
