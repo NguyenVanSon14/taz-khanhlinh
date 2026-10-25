@@ -286,14 +286,14 @@ button, input, textarea { font: inherit; color: inherit; }
 @media (min-width: 760px) {
   .cover-polaroid { left: calc(50% - var(--env-w) / 2 - var(--pol-w) - 28px); bottom: auto; top: 50%; }
 }
-/* Điện thoại: góc dưới đã có thiên nga và bông ly, nên polaroid trượt vào góc trên bên phải
+/* Điện thoại: góc dưới đã có thiên nga và bông ly, nên polaroid trượt vào góc trên bên trái
    (tiêu đề thu nhỏ lúc mở nên chỗ này trống) */
 @media (max-width: 759px) {
   .cover-polaroid {
     --pol-w: clamp(64px, 19vw, 96px);
-    left: auto; right: 4vw; bottom: auto; top: clamp(12px, 3vh, 36px);
+    left: 4vw; right: auto; bottom: auto; top: clamp(12px, 3vh, 36px);
     padding: 6px 6px 22px;
-    transform: translate(40vw, -30vh) rotate(30deg);
+    transform: translate(-40vw, -30vh) rotate(-30deg);
   }
   .cover .cover-polaroid figcaption { bottom: 2px; padding-inline: 0; font-size: 0.72rem; text-overflow: clip; overflow: visible; }
   body.is-opening .cover-polaroid { animation-name: polaroid-in-top; }
@@ -306,8 +306,8 @@ button, input, textarea { font: inherit; color: inherit; }
   .cover .cover-lily { width: 104px; }
 }
 @keyframes polaroid-in-top {
-  from { opacity: 0; transform: translate(40vw, -30vh) rotate(30deg); }
-  to { opacity: 1; transform: translate(0, 0) rotate(8deg); }
+  from { opacity: 0; transform: translate(-40vw, -30vh) rotate(-30deg); }
+  to { opacity: 1; transform: translate(0, 0) rotate(-8deg); }
 }
 .cover-polaroid figcaption {
   position: absolute; left: 0; right: 0; bottom: 3px;
